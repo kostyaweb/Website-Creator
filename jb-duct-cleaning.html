@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="JB Duct Cleaning Service. Professional air duct cleaning for homes and businesses in Winnipeg and surrounding areas. Call or text 204-801-2380.">
+<link rel="icon" href="data:,">
+<title>JB Duct Cleaning Service | Winnipeg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f8f9;
+    --surface:#ffffff;
+    --surface-2:#e7f1f3;
+    --ink:#0b2b3c;
+    --ink-2:#16425a;
+    --muted:#4d6a78;
+    --line:#d3e2e7;
+    --teal:#0d7d8c;
+    --teal-dark:#095c68;
+    --sky:#d9eef1;
+    --accent:#e86614;
+    --accent-dark:#c6530c;
+    --accent-ink:#ffffff;
+    --navy:#0a2e42;
+    --navy-2:#0e425e;
+    --on-navy:#f2f9fa;
+    --on-navy-muted:#b9d4dd;
+    --shadow:0 18px 44px rgba(10,46,66,.13);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#071822;
+      --surface:#0d2838;
+      --surface-2:#123446;
+      --ink:#eef7f9;
+      --ink-2:#d4e9ee;
+      --muted:#a7c2cd;
+      --line:#1e455a;
+      --teal:#2bb3c4;
+      --teal-dark:#7fd3de;
+      --sky:#123d4f;
+      --accent:#f0762a;
+      --accent-dark:#f0762a;
+      --shadow:0 18px 44px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+  body{
+    margin:0;
+    font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+  @media (max-width:640px){.wrap{width:calc(100% - 32px)}}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-in{display:flex;align-items:center;gap:18px;min-height:68px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-height:48px}
+  .brand-mark{
+    width:46px;height:46px;border-radius:13px;flex:none;
+    background:linear-gradient(150deg,var(--navy-2),var(--teal));
+    color:#fff;display:grid;place-items:center;
+    font-weight:900;font-size:18px;letter-spacing:.02em;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+  }
+  .brand-name{font-weight:800;font-size:17px;line-height:1.15;color:var(--ink)}
+  .brand-sub{font-size:12.5px;color:var(--muted);font-weight:600}
+  nav.main{display:flex;gap:4px}
+  nav.main a{
+    text-decoration:none;font-weight:600;font-size:15px;color:var(--ink-2);
+    padding:12px 13px;border-radius:10px;min-height:44px;display:flex;align-items:center;
+  }
+  nav.main a:hover{background:var(--surface-2)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:52px;padding:13px 24px;border-radius:13px;border:0;cursor:pointer;
+    font:inherit;font-weight:800;font-size:16px;text-decoration:none;text-align:center;
+    transition:transform .15s ease,background .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn svg{width:19px;height:19px;flex:none}
+  .btn-call{background:var(--accent);color:var(--accent-ink)}
+  .btn-call:hover{background:var(--accent-dark)}
+  .btn-outline{background:transparent;color:var(--on-navy);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+  .btn-outline:hover{box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
+  .btn-teal{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-teal{color:#06222b}}
+  .btn-teal:hover{background:var(--teal-dark)}
+  .header-call{min-height:48px;padding:11px 20px;white-space:nowrap;flex:none}
+  .header-call .call-short{display:none}
+  @media (max-width:860px){nav.main{display:none}}
+  @media (max-width:560px){
+    .brand-sub{display:none}
+    .header-call{padding:11px 18px;font-size:15.5px}
+    .header-call .call-num{display:none}
+    .header-call .call-short{display:inline}
+    .brand-name{font-size:15.5px}
+  }
+
+  /* Hero */
+  .hero{
+    background:
+      radial-gradient(720px 420px at 88% -10%,rgba(43,179,196,.38),transparent 62%),
+      linear-gradient(155deg,var(--navy) 0%,var(--navy-2) 68%,#0d5a6b 100%);
+    color:var(--on-navy);
+    overflow:hidden;
+  }
+  .hero-in{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
+    padding:64px 0 68px;
+  }
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+    padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--on-navy);
+  }
+  .hero-tag .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;flex:none}
+  h1{
+    font-size:clamp(40px,6vw,66px);line-height:1.03;letter-spacing:-.02em;
+    margin:20px 0 18px;font-weight:900;text-wrap:balance;
+  }
+  h1 .hl{color:#7fd8e4}
+  .hero-lede{font-size:clamp(17px,2vw,19.5px);color:var(--on-navy-muted);max-width:34em;margin:0 0 30px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:13px}
+  .hero-ctas .btn{min-height:56px;padding:15px 27px;font-size:16.5px}
+  .hero-facts{
+    display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding-top:24px;
+    border-top:1px solid rgba(255,255,255,.16);
+    font-size:14.5px;font-weight:600;color:var(--on-navy-muted);
+  }
+  .hero-facts span{display:inline-flex;align-items:center;gap:8px}
+  .hero-facts svg{width:17px;height:17px;color:#7fd8e4;flex:none}
+
+  /* Hero vent illustration */
+  .vent-card{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:24px;padding:26px;
+    box-shadow:0 30px 60px rgba(0,0,0,.28);
+  }
+  .vent{
+    border-radius:16px;padding:22px 22px 14px;
+    background:linear-gradient(180deg,#eaf4f6,#c9dde3);
+    box-shadow:inset 0 2px 0 #fff,inset 0 -3px 8px rgba(10,46,66,.18);
+  }
+  .vent-slats{display:grid;gap:11px}
+  .vent-slats i{
+    height:17px;border-radius:9px;display:block;
+    background:linear-gradient(180deg,#8fb4c0,#5d8696 55%,#33586a);
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 5px rgba(0,0,0,.35);
+  }
+  .airflow{margin-top:20px}
+  .airflow path{
+    fill:none;stroke:#7fd8e4;stroke-width:3.5;stroke-linecap:round;
+    stroke-dasharray:7 11;opacity:.9;
+    animation:flow 2.6s linear infinite;
+  }
+  .airflow path:nth-child(2){animation-delay:-.9s;opacity:.65}
+  .airflow path:nth-child(3){animation-delay:-1.7s;opacity:.4}
+  @keyframes flow{to{stroke-dashoffset:-72}}
+  .vent-caption{
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    margin-top:18px;font-size:14px;font-weight:700;color:var(--on-navy);
+  }
+  .vent-caption small{display:block;font-weight:600;color:var(--on-navy-muted);font-size:13px;margin-top:2px}
+  .vent-badge{
+    align-self:flex-start;background:rgba(74,222,128,.16);color:#86efac;
+    border:1px solid rgba(74,222,128,.4);padding:6px 12px;border-radius:999px;font-size:13px;white-space:nowrap;
+  }
+  @media (max-width:920px){
+    .hero-in{grid-template-columns:1fr;gap:38px;padding:46px 0 52px}
+    .vent-card{max-width:560px}
+  }
+  @media (max-width:480px){
+    .hero-ctas .btn{flex:1 1 100%}
+    .vent-card{padding:18px}
+  }
+
+  /* Sections */
+  section{padding:76px 0}
+  @media (max-width:640px){section{padding:54px 0}}
+  h2{
+    font-size:clamp(30px,4.4vw,44px);line-height:1.1;letter-spacing:-.018em;
+    margin:0 0 14px;font-weight:900;text-wrap:balance;
+  }
+  .section-lede{color:var(--muted);font-size:17.5px;max-width:42em;margin:0}
+  .section-head{margin-bottom:40px}
+
+  /* What we remove */
+  .remove-strip{background:var(--surface);border-bottom:1px solid var(--line);padding:0}
+  .remove-in{padding:34px 0 38px}
+  .remove-in h2{font-size:clamp(22px,3vw,28px);margin-bottom:6px}
+  .remove-in p{color:var(--muted);margin:0 0 22px;max-width:44em}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+  .chips li{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--surface-2);border:1px solid var(--line);
+    padding:10px 16px;border-radius:999px;font-weight:700;font-size:15px;color:var(--ink-2);
+  }
+  .chips svg{width:16px;height:16px;color:var(--teal);flex:none}
+
+  /* Services */
+  .services-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+  .services-intro{position:sticky;top:104px}
+  .services-intro .btn{margin-top:26px}
+  .service-rows{display:grid}
+  .service-row{
+    display:grid;grid-template-columns:64px 1fr;gap:20px;
+    padding:28px 4px;border-top:1px solid var(--line);
+  }
+  .service-row:last-child{border-bottom:1px solid var(--line)}
+  .service-num{
+    font-size:15px;font-weight:900;color:var(--teal);
+    width:48px;height:48px;border-radius:14px;background:var(--sky);
+    display:grid;place-items:center;
+  }
+  .service-row h3{margin:2px 0 7px;font-size:21px;letter-spacing:-.01em}
+  .service-row p{margin:0;color:var(--muted);max-width:36em}
+  .service-row .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .service-row .tags span{
+    font-size:13px;font-weight:700;color:var(--teal-dark);
+    background:var(--surface-2);padding:5px 11px;border-radius:999px;
+  }
+  @media (max-width:920px){
+    .services-grid{grid-template-columns:1fr;gap:30px}
+    .services-intro{position:static}
+  }
+  @media (max-width:480px){
+    .service-row{grid-template-columns:1fr;gap:14px;padding:24px 0}
+  }
+
+  /* Why */
+  .why{background:var(--surface);border-block:1px solid var(--line)}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:22px}
+  .why-card{
+    background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 26px;
+  }
+  .why-icon{
+    width:50px;height:50px;border-radius:15px;background:var(--sky);color:var(--teal-dark);
+    display:grid;place-items:center;margin-bottom:18px;
+  }
+  .why-icon svg{width:26px;height:26px}
+  .why-card h3{margin:0 0 8px;font-size:19.5px;letter-spacing:-.01em}
+  .why-card p{margin:0;color:var(--muted);font-size:15.5px}
+  .signs{
+    display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:stretch;
+  }
+  .signs-panel{
+    background:linear-gradient(155deg,var(--navy),var(--navy-2));
+    color:var(--on-navy);border-radius:var(--radius);padding:32px 30px;
+  }
+  .signs-panel h3{margin:0 0 10px;font-size:24px;letter-spacing:-.01em}
+  .signs-panel p{margin:0 0 22px;color:var(--on-navy-muted)}
+  .signs-list{
+    background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 28px;margin:0;list-style:none;
+  }
+  .signs-list li{
+    display:flex;gap:13px;align-items:flex-start;
+    padding:15px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--ink-2);
+  }
+  .signs-list li:last-child{border-bottom:0}
+  .signs-list svg{width:20px;height:20px;color:var(--accent);flex:none;margin-top:2px}
+  @media (max-width:920px){
+    .why-grid{grid-template-columns:1fr}
+    .signs{grid-template-columns:1fr}
+  }
+
+  /* Before / after */
+  .ba-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;align-items:center}
+  .ba-note{
+    margin-top:22px;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:18px 20px;color:var(--muted);font-size:15px;
+  }
+  .ba-note strong{color:var(--ink)}
+  .ba{
+    position:relative;border-radius:22px;overflow:hidden;
+    aspect-ratio:16/10;box-shadow:var(--shadow);
+    border:1px solid var(--line);touch-action:pan-y;user-select:none;
+    background:#22303a;
+  }
+  .ba-layer{position:absolute;inset:0}
+  .ba-dirty{
+    background:
+      radial-gradient(circle at 18% 78%,rgba(122,92,52,.95) 0 34px,transparent 60px),
+      radial-gradient(circle at 72% 84%,rgba(96,72,44,.95) 0 44px,transparent 78px),
+      radial-gradient(circle at 45% 92%,rgba(140,110,66,.9) 0 30px,transparent 58px),
+      radial-gradient(circle at 88% 30%,rgba(70,58,44,.8) 0 22px,transparent 44px),
+      radial-gradient(circle at 30% 22%,rgba(88,72,52,.75) 0 18px,transparent 38px),
+      radial-gradient(circle at 12% 40%,rgba(60,48,34,.8) 0 12px,transparent 26px),
+      radial-gradient(circle at 58% 30%,rgba(104,84,56,.7) 0 14px,transparent 30px),
+      repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 92px),
+      linear-gradient(180deg,#5b554b 0%,#453e34 58%,#2e2820 100%);
+  }
+  .ba-clean{
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 42%,rgba(255,255,255,.75),transparent 70%),
+      repeating-linear-gradient(90deg,rgba(13,125,140,.13) 0 2px,transparent 2px 92px),
+      linear-gradient(180deg,#e8f4f7 0%,#bcd9e1 55%,#8fb9c7 100%);
+    clip-path:inset(0 0 0 55%);
+  }
+  .ba-clean svg{position:absolute;inset:0;width:100%;height:100%}
+  .ba-clean path{fill:none;stroke:rgba(13,125,140,.55);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 16}
+  .ba-label{
+    position:absolute;top:16px;z-index:3;
+    font-size:12.5px;font-weight:900;letter-spacing:.09em;
+    padding:7px 13px;border-radius:999px;color:#fff;
+  }
+  .ba-label.before{left:16px;background:rgba(30,24,16,.72)}
+  .ba-label.after{right:16px;background:rgba(9,92,104,.85)}
+  .ba-handle{
+    position:absolute;top:0;bottom:0;left:55%;z-index:4;width:3px;
+    background:#fff;transform:translateX(-50%);
+    box-shadow:0 0 0 1px rgba(10,46,66,.25),0 0 22px rgba(0,0,0,.35);
+    pointer-events:none;
+  }
+  .ba-knob{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:48px;height:48px;border-radius:50%;background:#fff;color:var(--navy);
+    display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3);
+  }
+  .ba-knob svg{width:24px;height:24px}
+  .ba-caption{
+    position:absolute;left:16px;bottom:14px;z-index:3;
+    background:rgba(7,24,34,.72);color:#e8f4f7;font-size:12.5px;font-weight:600;
+    padding:6px 12px;border-radius:999px;
+  }
+  .ba-control{margin-top:18px;display:flex;align-items:center;gap:16px}
+  .ba-control label{font-weight:800;font-size:14px;white-space:nowrap}
+  .ba-control input[type="range"]{flex:1;min-height:44px;accent-color:var(--teal);cursor:pointer}
+  @media (max-width:920px){.ba-grid{grid-template-columns:1fr;gap:30px}}
+  @media (max-width:480px){.ba{aspect-ratio:4/3.4}.ba-caption{display:none}}
+
+  /* Booking steps */
+  .steps{background:var(--surface);border-block:1px solid var(--line);padding:56px 0}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .step{display:flex;gap:16px;align-items:flex-start}
+  .step-num{
+    flex:none;width:44px;height:44px;border-radius:50%;
+    background:var(--accent);color:#fff;font-weight:900;font-size:18px;
+    display:grid;place-items:center;
+  }
+  .step h3{margin:8px 0 5px;font-size:18px}
+  .step p{margin:0;color:var(--muted);font-size:15px}
+  @media (max-width:820px){.steps-grid{grid-template-columns:1fr;gap:26px}}
+
+  /* Quote */
+  .quote-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+  .form-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    padding:34px;box-shadow:var(--shadow);
+  }
+  .form-card h2{font-size:clamp(26px,3.6vw,36px)}
+  .form-card .section-lede{font-size:16px;margin-bottom:26px}
+  .field{margin-bottom:18px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label.f-label{display:block;font-weight:700;font-size:14.5px;margin-bottom:7px;color:var(--ink-2)}
+  input[type="text"],input[type="tel"],select,textarea{
+    width:100%;font:inherit;font-size:16px;color:var(--ink);
+    background:var(--bg);border:1.5px solid var(--line);border-radius:12px;
+    padding:13px 15px;min-height:52px;
+  }
+  textarea{min-height:104px;resize:vertical}
+  input:focus,select:focus,textarea:focus{
+    outline:3px solid color-mix(in srgb,var(--teal) 35%,transparent);
+    border-color:var(--teal);
+  }
+  .form-card .btn{width:100%;min-height:58px;font-size:17px}
+  .form-hint{font-size:13.5px;color:var(--muted);text-align:center;margin:14px 0 0}
+  .contact-card{
+    background:linear-gradient(160deg,var(--navy),var(--navy-2) 75%,#0d5a6b);
+    color:var(--on-navy);border-radius:22px;padding:34px;
+  }
+  .contact-card h3{margin:0 0 8px;font-size:24px;letter-spacing:-.01em}
+  .contact-card p{color:var(--on-navy-muted);margin:0 0 24px}
+  .contact-phone{
+    display:block;font-size:clamp(28px,4vw,36px);font-weight:900;letter-spacing:-.01em;
+    color:#fff;text-decoration:none;margin-bottom:6px;min-height:48px;
+  }
+  .contact-phone:hover{text-decoration:underline}
+  .contact-sub{font-weight:600;color:var(--on-navy-muted);font-size:14.5px;margin-bottom:26px}
+  .contact-ctas{display:grid;gap:12px;margin-bottom:28px}
+  .contact-list{list-style:none;margin:0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.16);display:grid;gap:14px}
+  .contact-list li{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:15px}
+  .contact-list svg{width:20px;height:20px;color:#7fd8e4;flex:none;margin-top:2px}
+  .contact-list small{display:block;color:var(--on-navy-muted);font-weight:500}
+  @media (max-width:920px){.quote-grid{grid-template-columns:1fr}}
+  @media (max-width:560px){
+    .form-card,.contact-card{padding:26px 22px}
+    .field-row{grid-template-columns:1fr}
+  }
+
+  footer{
+    background:var(--navy);color:var(--on-navy-muted);padding:40px 0 46px;
+  }
+  .footer-in{display:flex;flex-wrap:wrap;gap:20px 44px;align-items:flex-start;justify-content:space-between}
+  .footer-brand{color:#fff;font-weight:900;font-size:19px;margin-bottom:5px}
+  footer p{margin:0;font-size:14.5px;max-width:34em}
+  .footer-links{display:flex;flex-wrap:wrap;gap:6px}
+  .footer-links a{
+    color:var(--on-navy);text-decoration:none;font-weight:700;font-size:15px;
+    padding:11px 14px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  .footer-links a:hover{background:rgba(255,255,255,.1)}
+
+  /* Mobile sticky call bar */
+  .mobile-bar{
+    display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:color-mix(in srgb,var(--surface) 94%,transparent);
+    backdrop-filter:blur(12px);border-top:1px solid var(--line);
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    gap:10px;
+  }
+  .mobile-bar .btn{flex:1;min-height:54px;padding:13px 10px;font-size:16px}
+  @media (max-width:760px){
+    .mobile-bar{display:flex}
+    body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    footer{padding-bottom:34px}
+  }
+  :focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="JB Duct Cleaning Service, back to top">
+      <span class="brand-mark" aria-hidden="true">JB</span>
+      <span>
+        <span class="brand-name">JB Duct Cleaning Service</span><br>
+        <span class="brand-sub">Winnipeg and surrounding areas</span>
+      </span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#why">Why clean ducts</a>
+      <a href="#before-after">Before and after</a>
+      <a href="#quote">Get a quote</a>
+    </nav>
+    <a class="btn btn-call header-call" href="tel:+12048012380">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+      <span class="call-num">204-801-2380</span><span class="call-short">Call now</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="hero-tag"><span class="dot" aria-hidden="true"></span> Serving Winnipeg and surrounding areas</span>
+        <h1>Clean air starts with <span class="hl">clean ducts</span></h1>
+        <p class="hero-lede">Professional air duct cleaning for homes and businesses. We clear out the dust, allergens, pet hair and debris that build up inside your ductwork, so the air moving through your space starts cleaner.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-call" href="tel:+12048012380">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            Call 204-801-2380
+          </a>
+          <a class="btn btn-outline" href="sms:+12048012380">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Text for a quote
+          </a>
+        </div>
+        <div class="hero-facts">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Residential and business</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Flexible scheduling</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Call or text, same number</span>
+        </div>
+      </div>
+
+      <div class="vent-card" aria-hidden="true">
+        <div class="vent">
+          <div class="vent-slats"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <svg class="airflow" viewBox="0 0 520 92" preserveAspectRatio="none">
+          <path d="M6 22 C 140 4, 300 40, 514 18"/>
+          <path d="M6 48 C 150 30, 320 66, 514 44"/>
+          <path d="M6 74 C 160 56, 330 88, 514 70"/>
+        </svg>
+        <div class="vent-caption">
+          <div>What comes out of your vents<small>should be clean air, not years of buildup</small></div>
+          <span class="vent-badge">Dust and debris removed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- What we remove -->
+  <div class="remove-strip">
+    <div class="wrap remove-in">
+      <h2>What we remove from your ducts</h2>
+      <p>Over time, ductwork collects more than most people expect. A professional cleaning clears out the buildup hiding inside.</p>
+      <ul class="chips">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Household dust</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Allergens</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pet hair</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Construction debris</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Carpet fibers</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Plaster dust</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dead bugs</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap services-grid">
+      <div class="services-intro">
+        <h2>Air duct cleaning, done properly</h2>
+        <p class="section-lede">One service, focused on doing it well: professional cleaning of the ductwork in your home or business, booked around your schedule.</p>
+        <a class="btn btn-teal" href="#quote">Request a quote</a>
+      </div>
+      <div class="service-rows">
+        <article class="service-row">
+          <div class="service-num" aria-hidden="true">01</div>
+          <div>
+            <h3>Residential duct cleaning</h3>
+            <p>For houses and homes across Winnipeg and surrounding areas. Clear out household dust, pet hair, carpet fibers and allergens that collect in your ducts over the years.</p>
+            <div class="tags"><span>Homes</span><span>Pet owners</span><span>Flexible scheduling</span></div>
+          </div>
+        </article>
+        <article class="service-row">
+          <div class="service-num" aria-hidden="true">02</div>
+          <div>
+            <h3>Business duct cleaning</h3>
+            <p>For offices, shops and other workplaces that want cleaner air moving through the building, scheduled flexibly so it fits around your hours.</p>
+            <div class="tags"><span>Offices</span><span>Shops</span><span>Workplaces</span></div>
+          </div>
+        </article>
+        <article class="service-row">
+          <div class="service-num" aria-hidden="true">03</div>
+          <div>
+            <h3>After renovation or construction</h3>
+            <p>Renovation work leaves construction debris and plaster dust inside ductwork, where it keeps circulating long after the tools are packed away. We remove it from the ducts.</p>
+            <div class="tags"><span>Construction debris</span><span>Plaster dust</span><span>Carpet fibers</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why clean ducts -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Why clean your ducts?</h2>
+        <p class="section-lede">Every time your furnace or air conditioning runs, air travels through your ductwork first. Whatever has settled in there can end up back in the rooms you live and work in.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></div>
+          <h3>Less dust in circulation</h3>
+          <p>Household dust that settles in the ducts does not stay put. Removing it means less of it being pushed back out through your vents.</p>
+        </article>
+        <article class="why-card">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="4" cy="8" r="2"/><path d="M12 10c-3.3 0-6 2.7-6 6 0 2.2 1.8 4 4 4 1.3 0 2-.5 2-.5s.7.5 2 .5c2.2 0 4-1.8 4-4 0-3.3-2.7-6-6-6z"/></svg></div>
+          <h3>Pets and allergens add up</h3>
+          <p>Pet hair and allergens collect in ductwork over time. A cleaning clears out what has built up instead of leaving it in the airstream.</p>
+        </article>
+        <article class="why-card">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.7 6.3 3-3 3 3-3 3z"/><path d="m12.3 8.7-8.6 8.6a2.1 2.1 0 1 0 3 3l8.6-8.6"/><path d="m5 21 3.5-1.5L7 16z"/></svg></div>
+          <h3>Renovations leave a mess behind</h3>
+          <p>Construction debris and plaster dust find their way into open ducts during a reno. Cleaning after the work is done gets it out for good.</p>
+        </article>
+      </div>
+
+      <div class="signs">
+        <div class="signs-panel">
+          <h3>Not sure if yours need it?</h3>
+          <p>If any of these sound familiar, it is worth a call or a text. Tell us what you are seeing and we will talk it through.</p>
+          <a class="btn btn-call" href="tel:+12048012380">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            Call 204-801-2380
+          </a>
+        </div>
+        <ul class="signs-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Dust collecting around your vents</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Visible debris when you look inside a vent</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Recent construction or renovation work</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Pets in the home and hair everywhere</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>You cannot remember the ducts ever being cleaned</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before and after -->
+  <section id="before-after">
+    <div class="wrap ba-grid">
+      <div>
+        <h2>See the difference inside the duct</h2>
+        <p class="section-lede">Drag the slider to compare a duct full of buildup with one after cleaning. Dust, debris and plaster dust out, clean metal and clear airflow in.</p>
+        <div class="ba-note">
+          <strong>Want the real thing?</strong> JB Duct Cleaning Service posts before and after photos of actual duct cleanings on Facebook. Search for JB Duct Cleaning Service on Facebook to see recent work.
+        </div>
+      </div>
+      <div>
+        <div class="ba" id="baBox">
+          <div class="ba-layer ba-dirty" aria-hidden="true"></div>
+          <div class="ba-layer ba-clean" id="baClean" aria-hidden="true">
+            <svg viewBox="0 0 800 500" preserveAspectRatio="none">
+              <path d="M-10 130 C 220 90, 520 170, 810 120"/>
+              <path d="M-10 250 C 240 205, 540 295, 810 240"/>
+              <path d="M-10 370 C 230 330, 530 410, 810 360"/>
+            </svg>
+          </div>
+          <span class="ba-label before">BEFORE</span>
+          <span class="ba-label after">AFTER</span>
+          <span class="ba-caption">Illustration of a duct interior</span>
+          <div class="ba-handle" id="baHandle" aria-hidden="true">
+            <span class="ba-knob">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-5 6 5 6"/><path d="m15 6 5 6-5 6"/></svg>
+            </span>
+          </div>
+        </div>
+        <div class="ba-control">
+          <label for="baRange">Before</label>
+          <input type="range" id="baRange" min="4" max="96" value="55" aria-label="Reveal the cleaned duct">
+          <label for="baRange">After</label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking steps -->
+  <div class="steps">
+    <div class="wrap steps-grid">
+      <div class="step">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h3>Call or text</h3>
+          <p>Reach us at <a href="tel:+12048012380"><strong>204-801-2380</strong></a>. Same number for calls and texts.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h3>Tell us about the space</h3>
+          <p>Home or business, where you are in Winnipeg or the surrounding area, and what you have noticed in the ducts.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div>
+          <h3>Book a time that fits</h3>
+          <p>Scheduling is flexible, so we find a time that works for you and get the cleaning done.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote -->
+  <section id="quote">
+    <div class="wrap quote-grid">
+      <div class="form-card">
+        <h2>Request a quote</h2>
+        <p class="section-lede">Fill this in and send it as a text. It takes under a minute, and we will reply to your number.</p>
+        <form id="quoteForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label class="f-label" for="fName">Your name</label>
+              <input type="text" id="fName" name="name" autocomplete="name" placeholder="e.g. Alex" required>
+            </div>
+            <div class="field">
+              <label class="f-label" for="fPhone">Phone (optional)</label>
+              <input type="tel" id="fPhone" name="phone" autocomplete="tel" placeholder="204-555-0123">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="f-label" for="fType">Home or business?</label>
+              <select id="fType" name="type">
+                <option>Home</option>
+                <option>Business</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="f-label" for="fArea">Area of Winnipeg or town</label>
+              <input type="text" id="fArea" name="area" placeholder="e.g. St. Boniface">
+            </div>
+          </div>
+          <div class="field">
+            <label class="f-label" for="fDetails">Anything we should know?</label>
+            <textarea id="fDetails" name="details" placeholder="Pets, recent renovation, dust around the vents, preferred days or times..."></textarea>
+          </div>
+          <button class="btn btn-call" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Text this quote request
+          </button>
+          <p class="form-hint" id="formHint">This opens your texting app with the message ready to send to 204-801-2380. Nothing is sent until you tap send there.</p>
+        </form>
+      </div>
+
+      <aside class="contact-card">
+        <h3>Prefer to just talk?</h3>
+        <p>Call or text and tell us what you need. Flexible scheduling for homes and businesses.</p>
+        <a class="contact-phone" href="tel:+12048012380">204-801-2380</a>
+        <div class="contact-sub">Call or text, same number</div>
+        <div class="contact-ctas">
+          <a class="btn btn-call" href="tel:+12048012380">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            Call now
+          </a>
+          <a class="btn btn-outline" href="sms:+12048012380">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Send a text
+          </a>
+        </div>
+        <ul class="contact-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Winnipeg and surrounding areas<small>Residential and business duct cleaning</small></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>Flexible scheduling<small>Booked around your day, not the other way around</small></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg>
+            <span>Before and after photos on Facebook<small>Search JB Duct Cleaning Service on Facebook to see real duct cleanings</small></span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <div>
+      <div class="footer-brand">JB Duct Cleaning Service</div>
+      <p>Clean air starts with clean ducts. Professional air duct cleaning for homes and businesses in Winnipeg and surrounding areas.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#services">Services</a>
+      <a href="#why">Why clean ducts</a>
+      <a href="#before-after">Before and after</a>
+      <a href="#quote">Get a quote</a>
+      <a href="tel:+12048012380">204-801-2380</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="mobile-bar" aria-label="Quick contact">
+  <a class="btn btn-call" href="tel:+12048012380">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+    Call
+  </a>
+  <a class="btn btn-teal" href="sms:+12048012380">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Text
+  </a>
+  <a class="btn btn-outline" href="#quote" style="color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)">Quote</a>
+</div>
+
+<script>
+(function(){
+  // Before / after slider
+  var box = document.getElementById('baBox');
+  var clean = document.getElementById('baClean');
+  var handle = document.getElementById('baHandle');
+  var range = document.getElementById('baRange');
+
+  function setBA(pct){
+    pct = Math.max(4, Math.min(96, pct));
+    clean.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+    handle.style.left = pct + '%';
+    if (document.activeElement !== range) range.value = pct;
+  }
+  range.addEventListener('input', function(){ setBA(Number(range.value)); });
+
+  var dragging = false;
+  function pctFromEvent(e){
+    var r = box.getBoundingClientRect();
+    return ((e.clientX - r.left) / r.width) * 100;
+  }
+  box.addEventListener('pointerdown', function(e){
+    dragging = true;
+    box.setPointerCapture(e.pointerId);
+    setBA(pctFromEvent(e));
+  });
+  box.addEventListener('pointermove', function(e){
+    if (dragging) setBA(pctFromEvent(e));
+  });
+  box.addEventListener('pointerup', function(){ dragging = false; });
+  box.addEventListener('pointercancel', function(){ dragging = false; });
+  setBA(55);
+
+  // Quote form: build a text message to the business number
+  var form = document.getElementById('quoteForm');
+  var hint = document.getElementById('formHint');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var phone = document.getElementById('fPhone').value.trim();
+    var type = document.getElementById('fType').value;
+    var area = document.getElementById('fArea').value.trim();
+    var details = document.getElementById('fDetails').value.trim();
+
+    if (!name){
+      hint.textContent = 'Please add your name first, then tap the button again.';
+      document.getElementById('fName').focus();
+      return;
+    }
+    var lines = ['Hi JB Duct Cleaning, I would like a quote for duct cleaning.'];
+    lines.push('Name: ' + name);
+    lines.push('Property: ' + type);
+    if (area) lines.push('Area: ' + area);
+    if (phone) lines.push('Phone: ' + phone);
+    if (details) lines.push('Details: ' + details);
+
+    hint.textContent = 'Opening your texting app with the message ready to send.';
+    window.location.href = 'sms:+12048012380?&body=' + encodeURIComponent(lines.join('\n'));
+  });
+})();
+</script>
+</body>
+</html>
