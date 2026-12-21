@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>A.S. Law Office — Winnipeg</title>
+<meta name="description" content="A.S. Law Office in Winnipeg. Real estate, family, criminal and immigration law, wills, trusts, probate and notary services." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f7f9; --paper-2:#eceef2; --ink:#101f36; --ink-2:#243650;
+    --muted:#5b6a7f; --line:#c9cfda; --gold:#a9874e; --gold-soft:#e7dcc4;
+    --navy:#0e1d33; --navy-2:#16293f; --on-navy:#eef1f6; --on-navy-dim:#aebacd;
+    --field:#ffffff; --focus:#8a6d35;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0a1424; --paper-2:#0e1a2e; --ink:#e9edf4; --ink-2:#c7d0df;
+      --muted:#9aa8bc; --line:#2a3a52; --gold:#c2a266; --gold-soft:#3a3222;
+      --navy:#081120; --navy-2:#101f36; --field:#0f1d31; --focus:#d3b578;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Libre Franklin",system-ui,-apple-system,sans-serif;
+    font-size:16px; line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .serif{font-family:"Cormorant Garamond",Georgia,serif}
+
+  /* ---------- top bar ---------- */
+  .topbar{background:var(--navy);color:var(--on-navy)}
+  .topbar-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding-top:18px;padding-bottom:18px}
+  .wordmark{display:flex;align-items:baseline;gap:14px;margin-right:auto;text-decoration:none;min-height:44px;align-items:center}
+  .wordmark .mono{
+    font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:700;letter-spacing:.04em;
+    border:1px solid var(--gold);color:var(--gold);padding:2px 10px;line-height:1.15;
+  }
+  .wordmark .name{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .wordmark .place{display:block;font-family:"Libre Franklin",sans-serif;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--on-navy-dim)}
+  .top-links{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+  .top-links a{
+    text-decoration:none;font-size:13.5px;font-weight:500;letter-spacing:.04em;
+    padding:12px 12px;min-height:44px;display:inline-flex;align-items:center;color:var(--on-navy-dim);
+  }
+  .top-links a:hover{color:var(--on-navy)}
+  .top-links a.call{color:var(--navy);background:var(--gold);font-weight:700;padding:12px 20px}
+  .top-links a.call:hover{background:#c2a266;color:var(--navy)}
+
+  /* ---------- hero: column layout ---------- */
+  .hero{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+  .columns{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:space-between;max-width:1120px;margin:0 auto;padding:0 24px}
+  .columns i{display:block;width:1px;background:var(--line);opacity:.55}
+  .columns i:nth-child(2),.columns i:nth-child(5){background:var(--gold);opacity:.35}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.55fr 1fr;gap:56px;padding:72px 0 64px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 20px}
+  h1{
+    font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;
+    font-size:clamp(42px,6vw,68px);line-height:1.08;margin:0 0 24px;letter-spacing:.005em;
+  }
+  h1 em{font-style:italic;color:var(--gold)}
+  .lede{font-size:18px;color:var(--ink-2);max-width:34em;margin:0 0 34px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:50px;
+    padding:13px 28px;font-size:14.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    text-decoration:none;border:1px solid var(--ink);cursor:pointer;transition:background .18s,color .18s;
+  }
+  .btn-solid{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+  .btn-solid:hover{background:var(--navy-2)}
+  @media (prefers-color-scheme: dark){ .btn-solid{background:var(--gold);border-color:var(--gold);color:#0a1424} .btn-solid:hover{background:#d3b578} }
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  .index-card{border:1px solid var(--line);background:var(--paper-2);padding:28px 28px 12px;align-self:start}
+  .index-card h2{font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  .index-card ol{list-style:none;margin:0;padding:0;counter-reset:idx}
+  .index-card li{border-top:1px solid var(--line)}
+  .index-card button{
+    all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:14px;width:100%;
+    padding:13px 2px;min-height:48px;cursor:pointer;font-family:inherit;
+  }
+  .index-card .n{font-family:"Cormorant Garamond",serif;font-size:17px;color:var(--gold);font-weight:700;min-width:26px}
+  .index-card .t{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;line-height:1.2}
+  .index-card button:hover .t,.index-card button:focus-visible .t{color:var(--gold)}
+  .index-card .arrow{margin-left:auto;color:var(--muted);font-size:15px}
+
+  /* ---------- sections ---------- */
+  section{padding:72px 0}
+  .sec-head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:44px;align-items:start}
+  .sec-head .label{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);padding-top:14px;border-top:2px solid var(--gold)}
+  .sec-head h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(32px,4.4vw,46px);font-weight:600;line-height:1.15;margin:0}
+  .sec-head p{color:var(--muted);max-width:38em;margin:14px 0 0}
+
+  /* practice rows */
+  .practice{border-top:1px solid var(--line)}
+  .prow{border-bottom:1px solid var(--line)}
+  .prow-head{
+    all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:64px 1fr auto;
+    align-items:center;gap:20px;padding:22px 4px;min-height:72px;cursor:pointer;font-family:inherit;
+  }
+  .prow-head .n{font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:700;color:var(--gold)}
+  .prow-head .t{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3.4vw,34px);font-weight:600;line-height:1.15}
+  .prow-head .plus{font-size:24px;color:var(--muted);width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);transition:transform .2s}
+  .prow.open .plus{transform:rotate(45deg);border-color:var(--gold);color:var(--gold)}
+  .prow-head:hover .t{color:var(--gold)}
+  .prow-body{display:none;padding:0 4px 30px 84px;max-width:760px}
+  .prow.open .prow-body{display:block}
+  .prow-body p{color:var(--ink-2);margin:0 0 16px}
+  .prow-body ul{margin:0 0 20px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 32px}
+  .prow-body li{padding-left:20px;position:relative;color:var(--ink-2);font-size:15px}
+  .prow-body li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:1px;background:var(--gold)}
+  .ask-link{
+    display:inline-flex;align-items:center;min-height:44px;padding:8px 0;
+    font-size:13.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);
+    text-decoration:none;border-bottom:1px solid var(--gold);
+  }
+  .ask-link:hover{color:var(--ink);border-color:var(--ink)}
+
+  /* approach: three columns */
+  .approach{background:var(--navy);color:var(--on-navy)}
+  .approach .sec-head .label{color:var(--gold)}
+  .approach .sec-head p{color:var(--on-navy-dim)}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #2a3a52}
+  .col{padding:36px 32px 8px;border-left:1px solid #2a3a52}
+  .col:first-child{border-left:none;padding-left:0}
+  .col .roman{font-family:"Cormorant Garamond",serif;font-size:19px;color:var(--gold);font-weight:700;letter-spacing:.1em}
+  .col h3{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;margin:10px 0 12px}
+  .col p{color:var(--on-navy-dim);margin:0;font-size:15.5px}
+
+  /* prepare */
+  .prepare-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .prepare-grid h3{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:600;margin:0 0 16px}
+  .prepare-grid p{color:var(--muted);margin:0}
+  .bring{list-style:none;margin:0;padding:0}
+  .bring li{display:flex;gap:16px;padding:15px 0;border-top:1px solid var(--line);color:var(--ink-2)}
+  .bring li:last-child{border-bottom:1px solid var(--line)}
+  .bring .tick{color:var(--gold);font-family:"Cormorant Garamond",serif;font-weight:700;font-size:19px;line-height:1.4}
+
+  /* ---------- consultation form ---------- */
+  .consult{background:var(--paper-2);border-top:1px solid var(--line)}
+  .consult-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:56px;align-items:start}
+  .consult-info h2{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,4.4vw,44px);font-weight:600;line-height:1.15;margin:0 0 18px}
+  .consult-info p{color:var(--muted);margin:0 0 26px;max-width:30em}
+  .contact-lines{border-top:1px solid var(--line)}
+  .contact-lines a,.contact-lines .row{
+    display:flex;justify-content:space-between;gap:20px;align-items:center;
+    padding:16px 2px;border-bottom:1px solid var(--line);text-decoration:none;min-height:56px;
+  }
+  .contact-lines .k{font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .contact-lines .v{font-weight:600;text-align:right;word-break:break-word}
+  .contact-lines a:hover .v{color:var(--gold)}
+  .privacy-note{margin-top:24px;padding:18px 20px;border:1px solid var(--gold-soft);background:var(--paper);font-size:14px;color:var(--ink-2)}
+  .privacy-note strong{color:var(--ink)}
+
+  form{background:var(--field);border:1px solid var(--line);padding:34px}
+  .form-title{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:600;margin:0 0 6px}
+  .form-sub{color:var(--muted);font-size:14.5px;margin:0 0 26px}
+  .field{margin-bottom:20px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  label{display:block;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  input,select,textarea{
+    width:100%;min-height:50px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);
+    background:var(--paper);border:1px solid var(--line);border-radius:0;appearance:none;
+  }
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 22px) 55%,calc(100% - 15px) 55%;background-size:7px 7px;background-repeat:no-repeat;padding-right:42px}
+  textarea{min-height:130px;resize:vertical;line-height:1.55}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus)}
+  .hint{font-size:13px;color:var(--muted);margin-top:7px}
+  .submit{width:100%;background:var(--navy);color:var(--on-navy);border:1px solid var(--navy)}
+  .submit:hover{background:var(--navy-2)}
+  @media (prefers-color-scheme: dark){ .submit{background:var(--gold);border-color:var(--gold);color:#0a1424} }
+  .form-status{display:none;margin-top:16px;padding:14px 16px;font-size:14.5px;border:1px solid var(--gold);color:var(--ink)}
+  .form-status.show{display:block}
+  .form-status.error{border-color:#b3543f}
+
+  footer{background:var(--navy);color:var(--on-navy-dim);padding:52px 0 calc(40px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .foot-in{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:44px}
+  footer .fname{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--on-navy);margin:0 0 8px}
+  footer p{margin:0;font-size:14.5px}
+  footer h3{font-size:11.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li a{display:inline-flex;align-items:center;min-height:40px;padding:6px 0;color:var(--on-navy-dim);text-decoration:none;font-size:15px}
+  footer li a:hover{color:var(--on-navy)}
+  .disclaimer{border-top:1px solid #2a3a52;margin-top:44px;padding-top:24px;font-size:13px;line-height:1.7}
+
+  @media (max-width:860px){
+    .hero-in{grid-template-columns:1fr;gap:40px;padding:52px 0 48px}
+    .sec-head{grid-template-columns:1fr;gap:16px}
+    .sec-head .label{border-top:none;border-left:2px solid var(--gold);padding:2px 0 2px 14px}
+    .cols3{grid-template-columns:1fr}
+    .col{border-left:none;border-top:1px solid #2a3a52;padding:28px 0 4px}
+    .col:first-child{border-top:none;padding-top:8px}
+    .prepare-grid,.consult-grid{grid-template-columns:1fr;gap:40px}
+    .foot-in{grid-template-columns:1fr;gap:34px}
+    section{padding:54px 0}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 18px}
+    .topbar-in{gap:6px 12px;padding-top:14px;padding-bottom:14px;flex-wrap:nowrap}
+    .wordmark{gap:8px;min-width:0}
+    .wordmark .mono{font-size:19px;padding:2px 6px}
+    .wordmark .name{font-size:15px;letter-spacing:.08em;white-space:nowrap}
+    .wordmark .place{font-size:8px;letter-spacing:.18em;white-space:nowrap}
+    .top-links a.call{padding:10px 11px;font-size:12.5px;white-space:nowrap}
+    .top-links a:not(.call){display:none}
+    .prow-head{grid-template-columns:40px 1fr auto;gap:12px}
+    .prow-body{padding-left:4px}
+    .prow-body ul{grid-template-columns:1fr}
+    .field-row{grid-template-columns:1fr}
+    form{padding:26px 20px}
+    .hero-actions .btn{flex:1 1 100%}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="wordmark" href="#top" aria-label="A.S. Law Office, Winnipeg">
+      <span class="mono">A.S.</span>
+      <span><span class="name">Law Office</span><span class="place">Winnipeg · Manitoba</span></span>
+    </a>
+    <nav class="top-links" aria-label="Main">
+      <a href="#practice">Practice Areas</a>
+      <a href="#approach">Our Approach</a>
+      <a href="#consult">Consultation</a>
+      <a class="call" href="tel:+12044175454">204-417-5454</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="columns" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow">A.S. Law Office · Winnipeg</p>
+        <h1>Counsel for the matters that <em>shape a life.</em></h1>
+        <p class="lede">A home purchased. A family changed. A charge laid. A new country, a final will. A.S. Law Office advises Winnipeg clients through each of these with care, discretion, and plain language.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#consult">Request a Consultation</a>
+          <a class="btn btn-ghost" href="tel:+12044175454">Call 204-417-5454</a>
+        </div>
+      </div>
+      <aside class="index-card" aria-label="Practice areas index">
+        <h2>Practice Areas</h2>
+        <ol id="indexList"></ol>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Practice areas -->
+  <section id="practice">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Areas of Practice</div>
+        <div>
+          <h2>Six areas, one standard of care.</h2>
+          <p>Select an area to read what it covers. When you are ready, the consultation form below will carry your selection with it.</p>
+        </div>
+      </div>
+      <div class="practice" id="practiceList"></div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="approach" id="approach">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Our Approach</div>
+        <div>
+          <h2>Measured advice, clearly given.</h2>
+          <p>Legal matters are rarely simple, but the way they are explained should be.</p>
+        </div>
+      </div>
+      <div class="cols3">
+        <div class="col">
+          <div class="roman">I.</div>
+          <h3>Listen first</h3>
+          <p>Every matter begins with your account of it, in full and in confidence, before any course of action is proposed.</p>
+        </div>
+        <div class="col">
+          <div class="roman">II.</div>
+          <h3>Advise plainly</h3>
+          <p>Options, risks, and likely timelines are set out in ordinary language, so the decision that follows is genuinely yours.</p>
+        </div>
+        <div class="col">
+          <div class="roman">III.</div>
+          <h3>Act with care</h3>
+          <p>Documents are prepared precisely, deadlines are watched, and you are kept informed as the matter proceeds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prepare -->
+  <section>
+    <div class="wrap prepare-grid">
+      <div>
+        <h3 class="serif">Preparing for your first meeting</h3>
+        <p>A short preparation makes a first consultation considerably more useful. Bring what you have; if something is missing, it can almost always be obtained later.</p>
+      </div>
+      <ul class="bring">
+        <li><span class="tick">§</span><span>Photo identification for each person attending</span></li>
+        <li><span class="tick">§</span><span>Any letters, contracts, court documents, or notices you have received</span></li>
+        <li><span class="tick">§</span><span>A brief timeline of events, with dates where you have them</span></li>
+        <li><span class="tick">§</span><span>Your questions, written down, however small they seem</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Consultation -->
+  <section class="consult" id="consult">
+    <div class="wrap consult-grid">
+      <div class="consult-info">
+        <p class="eyebrow">Confidential Consultation</p>
+        <h2>Begin with a conversation.</h2>
+        <p>Tell us briefly what the matter concerns and how to reach you. The form prepares an email to the office from your own mail application, so nothing is stored on this page.</p>
+        <div class="contact-lines">
+          <a href="tel:+12044175454"><span class="k">Telephone</span><span class="v">204-417-5454</span></a>
+          <a href="mailto:aslawoffice.mb@gmail.com"><span class="k">Email</span><span class="v">aslawoffice.mb@gmail.com</span></a>
+          <div class="row"><span class="k">Office</span><span class="v">Winnipeg, Manitoba</span></div>
+        </div>
+        <div class="privacy-note">
+          <strong>A note on confidentiality.</strong> Please do not send original documents or highly sensitive details in a first message. A short summary is enough; particulars can be shared once the office has confirmed it can act for you.
+        </div>
+      </div>
+
+      <form id="consultForm" novalidate>
+        <h3 class="form-title">Request a consultation</h3>
+        <p class="form-sub">Fields marked with an asterisk are required.</p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="fName">Full name *</label>
+            <input id="fName" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="fPhone">Telephone</label>
+            <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="204-000-0000">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fEmail">Email address *</label>
+          <input id="fEmail" name="email" type="email" autocomplete="email" required>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="fArea">Practice area *</label>
+            <select id="fArea" name="area" required></select>
+          </div>
+          <div class="field">
+            <label for="fContact">Preferred contact</label>
+            <select id="fContact" name="contact">
+              <option>Telephone</option>
+              <option>Email</option>
+              <option>Either is fine</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fMsg">Briefly, what does the matter concern? *</label>
+          <textarea id="fMsg" name="message" required placeholder="A few sentences are enough. Please leave out sensitive particulars for now."></textarea>
+          <p class="hint">Sending this form opens your email application addressed to aslawoffice.mb@gmail.com.</p>
+        </div>
+
+        <button class="btn submit" type="submit">Prepare Consultation Email</button>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <p class="fname">A.S. Law Office</p>
+        <p>Legal services in Winnipeg, Manitoba, across real estate, family, criminal and immigration law, wills, trusts and probate, and notary services.</p>
+      </div>
+      <div>
+        <h3>Practice Areas</h3>
+        <ul id="footAreas"></ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+12044175454">204-417-5454</a></li>
+          <li><a href="mailto:aslawoffice.mb@gmail.com">aslawoffice.mb@gmail.com</a></li>
+          <li><a href="#consult">Request a consultation</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer">The information on this page is general information about the office and its areas of practice. It is not legal advice, and reading it or sending a consultation request does not create a solicitor and client relationship. For advice on your particular circumstances, please contact the office directly.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var AREAS = [
+    { id:"real-estate", n:"01", title:"Real Estate Law",
+      body:"For most people, a home is the largest transaction of their lives. The office handles the legal side of buying, selling, and refinancing property in Manitoba, from reviewing the offer to registering title and releasing keys.",
+      items:["Residential purchases and sales","Refinancing and mortgages","Title review and registration","Closing and possession matters"] },
+    { id:"family", n:"02", title:"Family Law",
+      body:"Separation and divorce raise questions about children, property, and support at an already difficult time. Advice is given with a view to workable, durable arrangements, negotiated where possible.",
+      items:["Separation and divorce","Parenting and custody arrangements","Child and spousal support","Division of family property"] },
+    { id:"criminal", n:"03", title:"Criminal Law",
+      body:"A criminal charge carries consequences well beyond the courtroom. The office advises on your rights and options from the first appearance onward, and represents clients through the process.",
+      items:["Advice following a charge","Bail and release matters","Court appearances and defence","Driving and related offences"] },
+    { id:"immigration", n:"04", title:"Immigration",
+      body:"Coming to Canada, or bringing family here, involves applications where accuracy and timing matter. The office assists with immigration matters and explains each step and its requirements.",
+      items:["Immigration applications","Family sponsorship matters","Work and study related matters","Status and documentation questions"] },
+    { id:"wills", n:"05", title:"Wills, Trusts & Probate",
+      body:"A clear will is a kindness to the people who remain. The office prepares wills and related documents, advises on trusts, and assists executors and families with probate and estate administration.",
+      items:["Wills and codicils","Powers of attorney and directives","Trusts","Probate and estate administration"] },
+    { id:"notary", n:"06", title:"Notary Services",
+      body:"Many documents require a signature witnessed or certified by a notary public before they will be accepted. The office provides notarial services for personal and business documents.",
+      items:["Notarizing signatures","Certified true copies","Affidavits and statutory declarations","Documents for use abroad"] }
+  ];
+
+  var indexList = document.getElementById("indexList");
+  var practiceList = document.getElementById("practiceList");
+  var footAreas = document.getElementById("footAreas");
+  var areaSelect = document.getElementById("fArea");
+
+  var placeholder = document.createElement("option");
+  placeholder.value = ""; placeholder.textContent = "Select a practice area";
+  areaSelect.appendChild(placeholder);
+  AREAS.forEach(function(a){
+    var o = document.createElement("option");
+    o.value = a.title; o.textContent = a.title; o.dataset.id = a.id;
+    areaSelect.appendChild(o);
+  });
+  var other = document.createElement("option");
+  other.value = "Other / not sure"; other.textContent = "Other / not sure";
+  areaSelect.appendChild(other);
+
+  function openArea(id, scroll){
+    AREAS.forEach(function(a){
+      var row = document.getElementById("row-" + a.id);
+      var head = row.querySelector(".prow-head");
+      var open = a.id === id;
+      row.classList.toggle("open", open);
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    if (scroll){
+      document.getElementById("row-" + id).scrollIntoView({behavior:"smooth", block:"start"});
+    }
+  }
+
+  AREAS.forEach(function(a){
+    // hero index
+    var li = document.createElement("li");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.innerHTML = '<span class="n">' + a.n + '</span><span class="t">' + a.title + '</span><span class="arrow" aria-hidden="true">&darr;</span>';
+    btn.addEventListener("click", function(){ openArea(a.id, true); });
+    li.appendChild(btn); indexList.appendChild(li);
+
+    // practice row
+    var row = document.createElement("div");
+    row.className = "prow"; row.id = "row-" + a.id;
+    var items = a.items.map(function(i){ return "<li>" + i + "</li>"; }).join("");
+    row.innerHTML =
+      '<button type="button" class="prow-head" aria-expanded="false">' +
+        '<span class="n">' + a.n + '</span><span class="t">' + a.title + '</span>' +
+        '<span class="plus" aria-hidden="true">+</span></button>' +
+      '<div class="prow-body"><p>' + a.body + '</p><ul>' + items + '</ul>' +
+        '<a class="ask-link" href="#consult">Ask about ' + a.title.toLowerCase() + ' &rarr;</a></div>';
+    row.querySelector(".prow-head").addEventListener("click", function(){
+      var isOpen = row.classList.contains("open");
+      if (isOpen){
+        row.classList.remove("open");
+        this.setAttribute("aria-expanded","false");
+      } else {
+        openArea(a.id, false);
+      }
+    });
+    row.querySelector(".ask-link").addEventListener("click", function(){
+      areaSelect.value = a.title;
+    });
+    practiceList.appendChild(row);
+
+    // footer
+    var fli = document.createElement("li");
+    var fa = document.createElement("a");
+    fa.href = "#practice"; fa.textContent = a.title;
+    fa.addEventListener("click", function(){ openArea(a.id, false); });
+    fli.appendChild(fa); footAreas.appendChild(fli);
+  });
+
+  openArea("real-estate", false);
+
+  // ---- consultation form -> mailto ----
+  var form = document.getElementById("consultForm");
+  var status = document.getElementById("formStatus");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var phone = document.getElementById("fPhone").value.trim();
+    var email = document.getElementById("fEmail").value.trim();
+    var area = areaSelect.value;
+    var contact = document.getElementById("fContact").value;
+    var msg = document.getElementById("fMsg").value.trim();
+
+    function fail(text, el){
+      status.textContent = text;
+      status.className = "form-status show error";
+      if (el) el.focus();
+    }
+    if (!name) return fail("Please add your full name so the office knows who is writing.", document.getElementById("fName"));
+    if (!email || email.indexOf("@") < 1) return fail("Please add a valid email address for the reply.", document.getElementById("fEmail"));
+    if (!area) return fail("Please select the practice area your matter concerns.", areaSelect);
+    if (!msg) return fail("Please add a brief summary of the matter.", document.getElementById("fMsg"));
+
+    var subject = "Confidential consultation request: " + area;
+    var lines = [
+      "Name: " + name,
+      "Email: " + email,
+      phone ? "Telephone: " + phone : "Telephone: not provided",
+      "Practice area: " + area,
+      "Preferred contact: " + contact,
+      "",
+      "Brief summary:",
+      msg,
+      "",
+      "Sent from the A.S. Law Office website consultation form."
+    ];
+    var href = "mailto:aslawoffice.mb@gmail.com?subject=" + encodeURIComponent(subject) +
+               "&body=" + encodeURIComponent(lines.join("\n"));
+    status.textContent = "Your email application should now open with the request addressed to the office. Review it, then press send. If nothing opened, write to aslawoffice.mb@gmail.com or call 204-417-5454.";
+    status.className = "form-status show";
+    window.location.href = href;
+  });
+})();
+</script>
+</body>
+</html>
