@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Maples Tax Service — Winnipeg</title>
+<meta name="description" content="Personal and corporate tax, payroll, incorporation and bookkeeping in Winnipeg.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f2; --surface:#ffffff; --surface2:#eceee8;
+  --ink:#17231e; --muted:#5a665f; --line:#d8ddd4;
+  --pine:#173f33; --pine2:#0f2e25; --maple:#b23a2e; --maple-soft:#f6e3df;
+  --gold:#b98a3c; --onpine:#eef3ee; --onpine-muted:#b9c9bf;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101613; --surface:#18201b; --surface2:#1f2a23;
+    --ink:#e9efe9; --muted:#a3b0a6; --line:#2c3a31;
+    --pine:#1d4a3b; --pine2:#122b21; --maple:#e07a6a; --maple-soft:#3a2723;
+    --gold:#d3a95c; --onpine:#eef3ee; --onpine-muted:#b9c9bf;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.12;margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit}
+button,select,input:not([type="radio"]),summary{min-height:44px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto;min-height:44px}
+.leaf{width:38px;height:38px;border-radius:10px;background:var(--pine);display:grid;place-items:center;flex:none}
+.leaf svg{width:22px;height:22px;fill:#f3d9d4}
+.brand b{font-family:"Source Serif 4",serif;font-size:1.12rem;display:block;line-height:1.1}
+.brand>span:last-child>span{font-size:.78rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+nav{display:flex;gap:4px}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:.95rem;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--surface2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--maple);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px;border:1px solid transparent;cursor:pointer;min-height:48px}
+@media (prefers-color-scheme:dark){.btn{color:#1c100d}}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--surface2);filter:none}
+@media(max-width:760px){nav{display:none}.brand>span:last-child>span{display:none}.brand b{font-size:1rem}.bar .btn{padding:10px 14px}}
+
+/* hero */
+.hero{background:var(--pine2);color:var(--onpine);overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 35px,rgba(255,255,255,.045) 35px 36px);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;padding-block:64px 72px;align-items:center}
+.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin:0 0 16px}
+.hero h1{font-size:clamp(2.3rem,5.2vw,3.7rem);font-weight:600;max-width:14ch}
+.hero h1 em{font-style:normal;color:#f0b8ad}
+.lede{color:var(--onpine-muted);font-size:1.1rem;max-width:52ch;margin:20px 0 30px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.ghost{color:var(--onpine);border-color:rgba(255,255,255,.35)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.08)}
+.hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);font-size:.92rem;color:var(--onpine-muted)}
+.hero-meta b{color:var(--onpine);display:block;font-size:.98rem}
+
+/* ledger card */
+.ledger{background:var(--surface);color:var(--ink);border-radius:var(--radius);padding:26px 26px 10px;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+.ledger h2{font-size:1.25rem}
+.ledger .sub{color:var(--muted);font-size:.9rem;margin:4px 0 14px}
+.ledger ul{list-style:none;margin:0;padding:0}
+.ledger li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.ledger li b{font-weight:600}
+.ledger li span{color:var(--muted);font-size:.86rem;text-align:right}
+.tick{color:var(--pine);font-weight:700}
+@media(prefers-color-scheme:dark){.tick{color:#7fc7a8}}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:36px;padding-block:44px 52px}}
+
+/* sections */
+section{padding:68px 0}
+.sec-head{max-width:640px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:600}
+.sec-head p{color:var(--muted);margin:12px 0 0}
+.kicker{color:var(--maple);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:.76rem;margin:0 0 10px}
+
+.services{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;grid-column:span 2}
+.card.wide{grid-column:span 3}
+.card .num{font-family:"Source Serif 4",serif;color:var(--gold);font-size:.95rem;font-weight:700}
+.card h3{font-size:1.28rem;margin:10px 0 8px}
+.card p{color:var(--muted);margin:0 0 14px;font-size:.96rem}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{padding:7px 0;border-top:1px dashed var(--line);font-size:.93rem;display:flex;gap:9px}
+.card li::before{content:"✓";color:var(--maple);font-weight:700}
+.card a.more{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:600;color:var(--pine);text-decoration:none}
+@media(prefers-color-scheme:dark){.card a.more{color:#7fc7a8}}
+.card a.more:hover{text-decoration:underline}
+@media(max-width:900px){.card,.card.wide{grid-column:span 3}}
+@media(max-width:600px){.card,.card.wide{grid-column:span 6}section{padding:48px 0}}
+
+/* steps */
+.steps-band{background:var(--surface);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:step}
+.step{counter-increment:step}
+.step::before{content:counter(step,decimal-leading-zero);font-family:"Source Serif 4",serif;font-size:2rem;font-weight:600;color:var(--maple);display:block;margin-bottom:10px}
+.step h3{font-size:1.15rem;margin-bottom:8px}
+.step p{color:var(--muted);margin:0;font-size:.96rem}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:22px}}
+
+/* checklist */
+.check-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{text-align:left;background:transparent;border:1px solid var(--line);border-radius:10px;padding:14px 18px;cursor:pointer;color:var(--ink);font-weight:600;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+.tab span{color:var(--muted);font-weight:400;font-size:.88rem}
+.tab[aria-selected="true"]{background:var(--pine);color:var(--onpine);border-color:var(--pine)}
+.tab[aria-selected="true"] span{color:var(--onpine-muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.panel h3{font-size:1.3rem;margin-bottom:6px}
+.panel>p{color:var(--muted);margin:0 0 8px;font-size:.95rem}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.97rem}
+.panel li::before{content:"";width:18px;height:18px;flex:none;margin-top:2px;border:1.5px solid var(--gold);border-radius:5px}
+.panel .note{margin-top:16px;background:var(--maple-soft);border-radius:10px;padding:14px 16px;font-size:.92rem}
+@media(max-width:860px){.check-grid{grid-template-columns:1fr;gap:24px}.tabs{flex-direction:row;flex-wrap:wrap}.tab{flex:1 1 46%}.tab span{display:none}}
+
+/* intake */
+.intake-band{background:var(--pine2);color:var(--onpine)}
+.intake-band .kicker{color:var(--gold)}
+.intake-band .sec-head p{color:var(--onpine-muted)}
+.intake-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.contact-lines{display:grid;gap:18px;margin-top:8px}
+.contact-lines div{border-top:1px solid rgba(255,255,255,.16);padding-top:16px}
+.contact-lines b{display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.contact-lines a{color:var(--onpine);text-decoration:none;font-weight:600;overflow-wrap:anywhere;display:inline-block;padding:4px 0}
+.contact-lines a:hover{text-decoration:underline}
+form{background:var(--surface);color:var(--ink);border-radius:var(--radius);padding:30px}
+form h3{font-size:1.35rem;margin-bottom:4px}
+form .hint{color:var(--muted);font-size:.92rem;margin:0 0 22px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-weight:600;font-size:.92rem}
+label .opt{color:var(--muted);font-weight:400}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills label{position:relative}
+.pills input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.pills span{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:500}
+.pills input:checked+span{background:var(--pine);color:var(--onpine);border-color:var(--pine)}
+.pills input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.form-actions .btn{flex:1 1 200px}
+#formMsg{margin:16px 0 0;font-size:.93rem;display:none;border-radius:10px;padding:13px 16px}
+#formMsg.ok{display:block;background:var(--surface2)}
+#formMsg.err{display:block;background:var(--maple-soft)}
+.privacy{color:var(--muted);font-size:.85rem;margin:14px 0 0}
+@media(max-width:860px){.intake-grid{grid-template-columns:1fr;gap:32px}}
+@media(max-width:560px){.fields{grid-template-columns:1fr}form{padding:22px}}
+
+/* faq */
+.faq{max-width:780px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:18px 4px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"Source Serif 4",serif;font-size:1.4rem;color:var(--maple);flex:none}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:0;padding:0 4px 20px;max-width:65ch}
+
+footer{border-top:1px solid var(--line);padding:36px 0 44px}
+.foot{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.foot p{color:var(--muted);margin:0;font-size:.92rem}
+.foot a{font-weight:600;text-decoration:none;display:inline-block;padding:8px 0}
+.foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Maples Tax Service, home">
+      <span class="leaf" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.8l1.7 3.4 2.5-1.9-.6 3.2 3.4-.9-1.8 2.9 3.2.6-2.8 2 2.4 2.2-3.6.2 1.1 3.1-3-1.6-.9 3.9h-1.2l-.9-3.9-3 1.6 1.1-3.1-3.6-.2L6.4 11 3.6 9l3.2-.6L5 5.6l3.4.9-.6-3.2 2.5 1.9z"/></svg></span>
+      <span><b>Maples Tax Service</b><span>Winnipeg, Manitoba</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#checklist">What to bring</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn" href="#intake">Start intake</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Tax · Payroll · Bookkeeping</p>
+        <h1>Your taxes, handled <em>carefully</em> and on time.</h1>
+        <p class="lede">Maples Tax Service helps Winnipeg individuals and small businesses file with confidence, from a single personal return to year-round payroll and books.</p>
+        <div class="cta-row">
+          <a class="btn" href="#intake">Start your intake</a>
+          <a class="btn ghost" href="mailto:maplestaxservice@gmail.com">Email us</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>248 Bitterfield Dr</b>Winnipeg, Manitoba</div>
+          <div><b>Individuals &amp; businesses</b>Personal and corporate</div>
+          <div><b>One point of contact</b>From intake to filing</div>
+        </div>
+      </div>
+      <div class="ledger" aria-label="Services at a glance">
+        <h2>Services at a glance</h2>
+        <p class="sub">Everything under one roof, all year.</p>
+        <ul>
+          <li><b><span class="tick">✓</span> Personal tax</b><span>T1 returns</span></li>
+          <li><b><span class="tick">✓</span> Corporate tax</b><span>T2 returns</span></li>
+          <li><b><span class="tick">✓</span> Payroll</b><span>Pay runs &amp; remittances</span></li>
+          <li><b><span class="tick">✓</span> Incorporation</b><span>New companies</span></li>
+          <li><b><span class="tick">✓</span> Bookkeeping</b><span>Monthly &amp; catch-up</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Services</p>
+        <h2>What we can take off your plate</h2>
+        <p>Pick one service or hand over the whole picture. Fees depend on complexity and are quoted after we review your situation, before any work begins.</p>
+      </div>
+      <div class="services">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>Personal tax</h3>
+          <p>Accurate T1 filing for employees, families, students, newcomers and retirees.</p>
+          <ul>
+            <li>Employment and pension income</li>
+            <li>Credits, deductions and benefits</li>
+            <li>Self-employment and rental income</li>
+            <li>Prior-year and catch-up returns</li>
+          </ul>
+          <a class="more" href="#intake" data-service="Personal tax">Start with personal tax →</a>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>Corporate tax</h3>
+          <p>T2 returns and year-end work for Manitoba corporations, kept deadline-safe.</p>
+          <ul>
+            <li>Corporate income tax returns</li>
+            <li>Year-end financial statements</li>
+            <li>GST/PST and payroll accounts</li>
+            <li>Owner salary and dividend planning</li>
+          </ul>
+          <a class="more" href="#intake" data-service="Corporate tax">Start with corporate tax →</a>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>Payroll</h3>
+          <p>Employees paid correctly and on schedule, with remittances handled.</p>
+          <ul>
+            <li>Regular pay runs and pay stubs</li>
+            <li>Source deductions and remittances</li>
+            <li>T4s and records of employment</li>
+            <li>New hire and termination paperwork</li>
+          </ul>
+          <a class="more" href="#intake" data-service="Payroll">Start with payroll →</a>
+        </article>
+        <article class="card wide">
+          <span class="num">04</span>
+          <h3>Incorporation</h3>
+          <p>Starting a company in Manitoba? We set up the corporation and the tax accounts that come with it, so your first year starts clean.</p>
+          <ul>
+            <li>Federal or Manitoba incorporation</li>
+            <li>Business number and CRA accounts</li>
+            <li>Minute book and first filings</li>
+          </ul>
+          <a class="more" href="#intake" data-service="Incorporation">Start with incorporation →</a>
+        </article>
+        <article class="card wide">
+          <span class="num">05</span>
+          <h3>Bookkeeping</h3>
+          <p>Tidy, current books that make tax time a non-event, whether monthly or a one-time clean-up.</p>
+          <ul>
+            <li>Monthly categorization and reconciliation</li>
+            <li>Accounts payable and receivable</li>
+            <li>Catch-up for overdue books</li>
+          </ul>
+          <a class="more" href="#intake" data-service="Bookkeeping">Start with bookkeeping →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps-band" aria-label="How it works">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">How it works</p>
+        <h2>Three steps, no surprises</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Tell us your situation</h3>
+          <p>Fill in the short intake form below. It takes about two minutes and goes straight to our inbox.</p>
+        </div>
+        <div class="step">
+          <h3>We review and quote</h3>
+          <p>We look over your details, confirm exactly what documents we need, and quote the fee before starting.</p>
+        </div>
+        <div class="step">
+          <h3>Filed, with a copy for you</h3>
+          <p>We prepare, review with you, and file. You receive a copy of everything for your records.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">What to bring</p>
+        <h2>Documents checklist</h2>
+        <p>Choose a service to see what to gather. Missing something? Send what you have and we will tell you what else is needed.</p>
+      </div>
+      <div class="check-grid">
+        <div class="tabs" role="tablist" aria-label="Checklist by service">
+          <button class="tab" role="tab" aria-selected="true" data-check="personal">Personal tax <span>T1</span></button>
+          <button class="tab" role="tab" aria-selected="false" data-check="corporate">Corporate tax <span>T2</span></button>
+          <button class="tab" role="tab" aria-selected="false" data-check="payroll">Payroll <span>Employer</span></button>
+          <button class="tab" role="tab" aria-selected="false" data-check="incorporation">Incorporation <span>New company</span></button>
+          <button class="tab" role="tab" aria-selected="false" data-check="bookkeeping">Bookkeeping <span>Monthly</span></button>
+        </div>
+        <div class="panel" role="tabpanel" id="checkPanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="intake-band" id="intake">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Client intake</p>
+        <h2>Start with a short form</h2>
+        <p>Tell us what you need and the best way to reach you. Submitting opens your email app with everything filled in, addressed to us.</p>
+      </div>
+      <div class="intake-grid">
+        <div>
+          <div class="contact-lines">
+            <div><b>Office</b>248 Bitterfield Dr<br>Winnipeg, Manitoba</div>
+            <div><b>Email</b><a href="mailto:maplestaxservice@gmail.com">maplestaxservice@gmail.com</a></div>
+            <div><b>Prefer email?</b>Write to us directly and mention the service you need. We reply with next steps and a document list.</div>
+          </div>
+        </div>
+        <form id="intakeForm" novalidate>
+          <h3>Intake form</h3>
+          <p class="hint">Fields marked optional can be left blank.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="fName">Full name</label>
+              <input id="fName" name="name" autocomplete="name" required placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="fEmail">Email</label>
+              <input id="fEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="fPhone">Phone <span class="opt">(optional)</span></label>
+              <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="204-555-0100">
+            </div>
+            <div class="field">
+              <label for="fService">Service needed</label>
+              <select id="fService" name="service" required>
+                <option value="">Choose a service…</option>
+                <option>Personal tax</option>
+                <option>Corporate tax</option>
+                <option>Payroll</option>
+                <option>Incorporation</option>
+                <option>Bookkeeping</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fYear">Tax year <span class="opt">(if relevant)</span></label>
+              <input id="fYear" name="year" inputmode="numeric" placeholder="e.g. 2025">
+            </div>
+            <div class="field">
+              <label>Preferred contact</label>
+              <div class="pills" role="radiogroup" aria-label="Preferred contact">
+                <label><input type="radio" name="contact" value="Email" checked><span>Email</span></label>
+                <label><input type="radio" name="contact" value="Phone"><span>Phone</span></label>
+              </div>
+            </div>
+            <div class="field full">
+              <label for="fMsg">Your situation</label>
+              <textarea id="fMsg" name="message" required placeholder="A few lines is plenty. For example: employed full-time, one rental property, first return in Canada…"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="submit">Send intake by email</button>
+            <button class="btn ghost" type="button" id="copyBtn">Copy summary</button>
+          </div>
+          <p id="formMsg" role="status"></p>
+          <p class="privacy">Your details go only to maplestaxservice@gmail.com. Please do not include your SIN or banking information in this form.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Questions</p>
+        <h2>Before you ask</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>How much will it cost?</summary>
+          <p>It depends on the complexity of your return or books. After we review your intake we quote the fee up front, before any work begins, so there are no surprises.</p>
+        </details>
+        <details>
+          <summary>What if I am behind on filing?</summary>
+          <p>That is more common than you think. Tell us which years are outstanding in the intake form and we will plan the catch-up, starting with the oldest return.</p>
+        </details>
+        <details>
+          <summary>Do I need to come to the office?</summary>
+          <p>We are at 248 Bitterfield Dr in Winnipeg. Much of the process can be handled by email, and we will confirm with you what works best for your situation.</p>
+        </details>
+        <details>
+          <summary>Can you handle both my business and personal taxes?</summary>
+          <p>Yes. Many clients have us look after the corporation, its payroll and books, and their personal return together, which keeps salary, dividends and deductions consistent.</p>
+        </details>
+        <details>
+          <summary>I am not sure which service I need.</summary>
+          <p>Choose “Not sure yet” in the intake form and describe your situation in a few lines. We will point you to the right service.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p><strong>Maples Tax Service</strong> · 248 Bitterfield Dr, Winnipeg, Manitoba</p>
+    <a href="mailto:maplestaxservice@gmail.com">maplestaxservice@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+var CHECKLISTS = {
+  personal: {
+    title: "Personal tax (T1)",
+    intro: "Gather what applies to you. Slips usually arrive by the end of February.",
+    items: ["Photo ID and your social insurance number (bring it, do not email it)",
+      "T4 slips from employers, T4A / T5 / T3 slips for other income",
+      "RRSP contribution receipts and FHSA statements",
+      "Childcare, tuition (T2202) and medical expense receipts",
+      "Rent or property tax details for Manitoba credits",
+      "Last year's notice of assessment, if you have it"],
+    note: "Self-employed or renting out a property? Add a summary of income and expenses, and we will sort out the rest."
+  },
+  corporate: {
+    title: "Corporate tax (T2)",
+    intro: "For your corporation's year-end and T2 return.",
+    items: ["Articles of incorporation and business number",
+      "Bank and credit card statements for the fiscal year",
+      "Sales invoices and expense receipts",
+      "Payroll summary and T4 information, if you have employees",
+      "GST/PST filings for the year",
+      "Last year's T2 return and notice of assessment"],
+    note: "Books not up to date? That is fine. Our bookkeeping service can bring them current before year-end."
+  },
+  payroll: {
+    title: "Payroll setup",
+    intro: "To get your team paid correctly from the first run.",
+    items: ["Business number and payroll account (RP) details",
+      "Employee names, SINs and TD1 forms",
+      "Pay rates, schedules and pay period choice",
+      "Direct deposit information for each employee",
+      "Any deductions beyond the standard ones (benefits, garnishments)"],
+    note: "Already running payroll elsewhere? Bring your year-to-date totals and we will take it from there."
+  },
+  incorporation: {
+    title: "Incorporation",
+    intro: "What we need to register your new company.",
+    items: ["Proposed company name, plus a backup choice",
+      "Names and addresses of directors and shareholders",
+      "Registered office address in Manitoba",
+      "A short description of what the business will do",
+      "Whether you expect employees or GST/PST registration right away"],
+    note: "Not sure federal or Manitoba incorporation is right for you? Ask in the intake form and we will walk through the difference."
+  },
+  bookkeeping: {
+    title: "Bookkeeping",
+    intro: "For monthly bookkeeping or a catch-up clean-up.",
+    items: ["Bank and credit card statements",
+      "Sales records or invoicing system access",
+      "Expense receipts and supplier bills",
+      "Payroll records, if applicable",
+      "GST/PST account details and past filings"],
+    note: "Behind by months or years? Bring what you have. Catch-up work is quoted after a quick review."
+  }
+};
+
+var panel = document.getElementById('checkPanel');
+var tabs = document.querySelectorAll('.tab');
+function renderCheck(key){
+  var d = CHECKLISTS[key];
+  var html = '<h3>' + d.title + '</h3><p>' + d.intro + '</p><ul>';
+  d.items.forEach(function(i){ html += '<li>' + i + '</li>'; });
+  html += '</ul><div class="note">' + d.note + '</div>';
+  panel.innerHTML = html;
+}
+tabs.forEach(function(tab){
+  tab.addEventListener('click', function(){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+    tab.setAttribute('aria-selected','true');
+    renderCheck(tab.getAttribute('data-check'));
+  });
+});
+renderCheck('personal');
+
+/* service links prefill the intake select */
+var serviceSelect = document.getElementById('fService');
+document.querySelectorAll('[data-service]').forEach(function(a){
+  a.addEventListener('click', function(){
+    serviceSelect.value = a.getAttribute('data-service');
+  });
+});
+
+/* intake form -> mailto */
+var form = document.getElementById('intakeForm');
+var msg = document.getElementById('formMsg');
+function val(id){ return document.getElementById(id).value.trim(); }
+function summary(){
+  var contact = form.querySelector('input[name="contact"]:checked').value;
+  var lines = [
+    'Name: ' + val('fName'),
+    'Email: ' + val('fEmail'),
+    'Phone: ' + (val('fPhone') || 'not provided'),
+    'Service needed: ' + serviceSelect.value,
+    'Tax year: ' + (val('fYear') || 'not specified'),
+    'Preferred contact: ' + contact,
+    '',
+    'Situation:',
+    val('fMsg')
+  ];
+  return lines.join('\n');
+}
+function validate(){
+  if(!val('fName')) return 'Please add your name.';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('fEmail'))) return 'Please add a valid email so we can reply.';
+  if(!serviceSelect.value) return 'Please choose a service, or “Not sure yet”.';
+  if(!val('fMsg')) return 'Please add a few lines about your situation.';
+  return '';
+}
+function showMsg(text, ok){
+  msg.textContent = text;
+  msg.className = ok ? 'ok' : 'err';
+}
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var err = validate();
+  if(err){ showMsg(err, false); return; }
+  var subject = 'Intake: ' + serviceSelect.value + ' — ' + val('fName');
+  var href = 'mailto:maplestaxservice@gmail.com?subject=' + encodeURIComponent(subject) +
+             '&body=' + encodeURIComponent(summary());
+  showMsg('Your email app should open with the intake filled in. Just press send there, and we will take it from there.', true);
+  var a = document.createElement('a');
+  a.href = href;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+});
+document.getElementById('copyBtn').addEventListener('click', function(){
+  var err = validate();
+  if(err){ showMsg(err, false); return; }
+  var text = summary();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      showMsg('Summary copied. Paste it into an email to maplestaxservice@gmail.com.', true);
+    }, function(){ showMsg('Copy was blocked by the browser. Use “Send intake by email” instead.', false); });
+  } else {
+    showMsg('Copy is not available here. Use “Send intake by email” instead.', false);
+  }
+});
+</script>
+</body>
+</html>
