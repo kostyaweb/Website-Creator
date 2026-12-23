@@ -175,6 +175,37 @@ h2{font-size:clamp(2.5rem,6vw,4.3rem);font-weight:700;margin:14px 0 16px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
 .chips span{background:#fff;border:1.5px solid var(--line);padding:11px 20px;border-radius:999px;font-weight:600;transition:all .25s;cursor:default}
 .chips span:hover{border-color:var(--green);color:var(--green-d);transform:translateY(-2px)}
+/* reviews */
+#reviews{background:var(--paper)}
+.rev-head{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+@media(max-width:900px){.rev-head{grid-template-columns:1fr;gap:30px}}
+.rating-card{background:var(--ink);color:#fff;border-radius:22px;padding:34px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.rating-card::after{content:"";position:absolute;inset:auto -30px -46px auto;width:190px;height:190px;background:repeating-linear-gradient(-45deg,rgba(155,225,93,.5) 0 8px,transparent 8px 20px);border-radius:50%}
+.rating-top{display:flex;align-items:center;gap:22px;position:relative;z-index:1}
+.rating-num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:6.2rem;font-weight:700;line-height:.85}
+.rating-meta{display:grid;gap:7px}
+.stars{color:#ffb02e;font-size:1.45rem;letter-spacing:3px;line-height:1}
+.stars .dim{color:rgba(255,255,255,.28)}
+.rating-meta b{font-size:1.05rem}
+.rating-meta span{color:#b9cfdd;font-weight:600}
+.rating-card p{color:#d7e6ef;margin:20px 0 24px;max-width:26rem;position:relative;z-index:1}
+.rating-card .btn{position:relative;z-index:1}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+@media(max-width:1020px){.rev-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.rev-grid{grid-template-columns:1fr}.rating-card{padding:28px 24px}.rating-num{font-size:5rem}}
+.rev-card{background:#fff;border:1.5px solid var(--line);border-radius:var(--rad);padding:28px 26px;display:flex;flex-direction:column;gap:12px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
+.rev-card:hover{transform:translateY(-5px);border-color:rgba(77,179,61,.65);box-shadow:var(--shadow)}
+.rev-card .stars{font-size:1.25rem}
+.rev-tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:rgba(77,179,61,.13);color:var(--green-d);padding:5px 11px;border-radius:999px}
+.rev-card h3{font-size:1.75rem;font-weight:600}
+.rev-card p{color:var(--mut);flex:1}
+.rev-card small{font-weight:700;color:var(--ink);display:inline-flex;gap:8px;align-items:center}
+.rev-card small::before{content:"";width:22px;height:3px;background:var(--green);border-radius:2px}
+.rev-cta{background:var(--green);border-color:var(--green);color:#fff;justify-content:center}
+.rev-cta h3{font-size:2.15rem}
+.rev-cta p{color:#eaffea;flex:none}
+.rev-cta .btn{align-self:flex-start;background:#fff;color:var(--green-d)}
+.rev-cta .btn:hover{transform:translateY(-2px)}
 /* faq */
 .faq{max-width:820px;margin-top:40px}
 details{border-bottom:1.5px solid var(--line)}
@@ -234,7 +265,7 @@ footer .logo{color:#fff}
       <span><b>Straight Edge</b><span>Outdoor Services</span></span>
     </a>
     <nav aria-label="Main">
-      <a href="#snow">Snow Removal</a><a href="#rates">Rates</a><a href="#services">Services</a><a href="#areas">Service Area</a><a href="#faq">FAQ</a>
+      <a href="#snow">Snow Removal</a><a href="#rates">Rates</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-green head-call" href="tel:+12049527796">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
@@ -439,6 +470,74 @@ footer .logo{color:#fff}
   </div>
 </section>
 
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="rev-head">
+      <div class="reveal">
+        <p class="kicker">Customer reviews</p>
+        <h2>Winnipeg rates<br>us 4.7 stars</h2>
+        <p class="sub">Straight Edge holds a 4.7 rating on Google from more than 80 customer reviews. Below are the things our 5-star reviews praise most, in our words. Tap through to read the full reviews on Google.</p>
+      </div>
+      <div class="rating-card reveal">
+        <div class="rating-top">
+          <span class="rating-num">4.7</span>
+          <div class="rating-meta">
+            <span class="stars" role="img" aria-label="Rated 4.7 out of 5 stars">★★★★<span class="dim">★</span></span>
+            <b>Google rating</b>
+            <span>From 80+ customer reviews</span>
+          </div>
+        </div>
+        <p>Real reviews from Winnipeg homeowners and businesses who count on us in every season.</p>
+        <a class="btn btn-green" href="https://www.google.com/maps/search/?api=1&amp;query=Straight+Edge+Outdoor+Services+%26+Lawn+Care&amp;query_place_id=ChIJq4PQHXQL6lIR7CHZePj1FSM" target="_blank" rel="noopener">Read reviews on Google
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+    </div>
+    <div class="rev-grid">
+      <article class="rev-card reveal">
+        <span class="stars" role="img" aria-label="5-star praise">★★★★★</span>
+        <span class="rev-tag">Snow removal</span>
+        <h3>Cleared within 24 hours</h3>
+        <p>Dependable clearing after snowfall, with driveways, walkways and steps ready to use when the day starts.</p>
+        <small>What 5-star customers praise</small>
+      </article>
+      <article class="rev-card reveal">
+        <span class="stars" role="img" aria-label="5-star praise">★★★★★</span>
+        <span class="rev-tag">Weekly lawn care</span>
+        <h3>Same schedule, every week</h3>
+        <p>A consistent weekly route customers can plan around, with the lawn cut at the right height for the season.</p>
+        <small>What 5-star customers praise</small>
+      </article>
+      <article class="rev-card reveal">
+        <span class="stars" role="img" aria-label="5-star praise">★★★★★</span>
+        <span class="rev-tag">Clean finish</span>
+        <h3>Edges trimmed, walkways blown</h3>
+        <p>The finishing touches get noticed: crisp edges, tidy borders and clippings cleared off paths and driveways.</p>
+        <small>What 5-star customers praise</small>
+      </article>
+      <article class="rev-card reveal">
+        <span class="stars" role="img" aria-label="5-star praise">★★★★★</span>
+        <span class="rev-tag">Local crew</span>
+        <h3>Friendly, local, easy to reach</h3>
+        <p>A Winnipeg crew customers know by name, quick to respond and happy to adjust the plan to the property.</p>
+        <small>What 5-star customers praise</small>
+      </article>
+      <article class="rev-card reveal">
+        <span class="stars" role="img" aria-label="5-star praise">★★★★★</span>
+        <span class="rev-tag">Easy billing</span>
+        <h3>Reminders &amp; card on file</h3>
+        <p>A text reminder before each visit and simple card-on-file billing, so there is nothing to chase or remember.</p>
+        <small>What 5-star customers praise</small>
+      </article>
+      <article class="rev-card rev-cta reveal">
+        <h3>See what your neighbours say</h3>
+        <p>Read every review, the 5-star ones included, straight from Google.</p>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Straight+Edge+Outdoor+Services+%26+Lawn+Care&amp;query_place_id=ChIJq4PQHXQL6lIR7CHZePj1FSM" target="_blank" rel="noopener">Read reviews on Google</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section id="faq">
   <div class="wrap">
@@ -507,7 +606,7 @@ footer .logo{color:#fff}
     <div class="foot">
       <a class="logo" href="#top"><span class="logo-mark">SE</span><span><b>Straight Edge</b><span>Outdoor Services</span></span></a>
       <div class="foot-links">
-        <a href="#snow">Snow Removal</a><a href="#rates">Rates</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#quote">Free Estimate</a>
+        <a href="#snow">Snow Removal</a><a href="#rates">Rates</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#quote">Free Estimate</a>
         <a href="https://www.facebook.com/StraightEdge204/" target="_blank" rel="noopener">Facebook</a>
         <a href="https://www.instagram.com/straightedge204/?hl=en" target="_blank" rel="noopener">Instagram</a>
       </div>
