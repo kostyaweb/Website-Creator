@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Aces Towing, Winnipeg</title>
+<meta name="description" content="Aces Towing in Winnipeg. Flat deck tows, boosts, lockouts, tire changes, fuel delivery and winch outs. Call or text 431-998-2237.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,600;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#070708; --coal:#0e0e10; --panel:#141416; --panel2:#1a1a1d;
+  --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.18);
+  --ink:#f5f3ef; --muted:#b8b4ac; --dim:#8a877f;
+  --fire:#ff6a00; --fire2:#ffb300; --red:#e62e04; --amber:#ffc21c;
+  --silver:#d9d9de; --green:#2fbf71;
+  --r:18px; --nav:64px;
+  --shadow:0 24px 60px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.55;overflow-x:hidden;padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:861px){body{padding-bottom:0}}
+::selection{background:var(--fire);color:#fff}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.display{font-family:"Barlow Condensed",Archivo,sans-serif;text-transform:uppercase;line-height:.92;letter-spacing:.01em}
+.fire-text{background:linear-gradient(180deg,#fff3c4 0%,#ffb300 34%,#ff6a00 62%,#c81e02 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.silver-text{background:linear-gradient(180deg,#ffffff 0%,#cfd2d8 55%,#7e838d 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- nav ---------- */
+nav{position:fixed;inset:0 0 auto 0;height:var(--nav);z-index:60;background:rgba(7,7,8,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.nav-in{height:100%;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:baseline;gap:8px;line-height:1}
+.logo b{font-family:"Barlow Condensed",Archivo,sans-serif;font-style:italic;font-weight:800;font-size:30px;letter-spacing:.02em}
+.logo span{font-family:"Barlow Condensed",Archivo,sans-serif;font-weight:700;font-size:19px;letter-spacing:.34em;color:var(--silver)}
+.nav-links{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav-links a{padding:10px 13px;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted);transition:.2s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav-call{margin-left:8px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--fire2),var(--fire) 55%,var(--red));color:#160a00;font-weight:800;font-size:14.5px;padding:11px 18px;border-radius:999px;box-shadow:0 8px 26px rgba(255,106,0,.4);transition:transform .18s,box-shadow .18s;white-space:nowrap}
+.nav-call:hover{transform:translateY(-1px);box-shadow:0 12px 32px rgba(255,106,0,.55)}
+@media(max-width:860px){.nav-links a{display:none}.nav-call{margin-left:auto;padding:10px 15px;font-size:13.5px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:calc(var(--nav) + 44px) 0 0;overflow:hidden;background:
+  radial-gradient(900px 480px at 78% -10%,rgba(255,106,0,.22),transparent 60%),
+  radial-gradient(700px 420px at 8% 0%,rgba(230,46,4,.14),transparent 60%),
+  linear-gradient(180deg,#0b0b0d,#070708 70%)}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:36px;align-items:center}
+@media(max-width:940px){.hero-grid{grid-template-columns:1fr;gap:8px}}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(255,194,28,.35);background:rgba(255,150,0,.08);padding:8px 14px;border-radius:999px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber);animation:blink 1.1s steps(2,start) infinite}
+@keyframes blink{50%{opacity:.15}}
+h1{font-size:clamp(64px,9.5vw,124px);font-weight:800;font-style:italic;margin:20px 0 4px}
+h1 .row2{display:block;font-size:.62em;letter-spacing:.14em;font-style:normal}
+.hero-sub{color:var(--muted);font-size:clamp(16px,2vw,19px);max-width:52ch;margin-top:16px}
+.hero-sub b{color:#fff}
+.mode-switch{margin-top:26px;display:inline-flex;background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:999px;padding:5px;gap:5px;max-width:100%}
+.mode-switch button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:14.5px;padding:11px 18px;border-radius:999px;transition:.25s;white-space:nowrap;min-height:44px}
+.mode-switch button.on{background:linear-gradient(135deg,var(--fire2),var(--fire));color:#1a0c00;box-shadow:0 8px 24px rgba(255,106,0,.45)}
+.mode-switch button.on.tree{background:linear-gradient(135deg,#7be3a8,var(--green));box-shadow:0 8px 24px rgba(47,191,113,.4);color:#04160b}
+@media(max-width:480px){.mode-switch{display:flex;width:100%}.mode-switch button{flex:1;padding:11px 6px;font-size:13.5px}}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;font-weight:800;font-size:16px;padding:16px 26px;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;min-height:54px;will-change:transform}
+.btn-fire{background:linear-gradient(135deg,var(--fire2),var(--fire) 55%,var(--red));color:#1a0c00;box-shadow:0 14px 36px rgba(255,106,0,.42)}
+.btn-fire:hover{box-shadow:0 18px 44px rgba(255,106,0,.6)}
+.btn-ghost{background:rgba(255,255,255,.05);border-color:var(--line2);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.11)}
+.hero-note{margin-top:16px;color:var(--dim);font-size:14px}
+.hero-note b{color:var(--silver)}
+.swap{transition:opacity .28s,transform .28s}
+.swap.out{opacity:0;transform:translateY(8px)}
+
+/* scene */
+.scene-card{position:relative;border:1px solid var(--line2);border-radius:24px;background:linear-gradient(180deg,#101318,#0a0b0e 72%);box-shadow:var(--shadow);overflow:hidden}
+.scene-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.scene-head .live{display:inline-flex;gap:8px;align-items:center;color:var(--amber)}
+.scene-head .live i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);animation:blink 1s steps(2,start) infinite}
+.scene{width:100%;height:auto}
+.beacon{animation:beacon .72s ease-in-out infinite alternate}
+.beacon.b2{animation-delay:.36s}
+@keyframes beacon{from{opacity:.12}to{opacity:1}}
+.beam{animation:beam 3.4s ease-in-out infinite alternate}
+@keyframes beam{from{opacity:.5}to{opacity:.85}}
+#truck{transition:transform 1.15s cubic-bezier(.22,.9,.28,1);will-change:transform}
+#truck.away{transform:translateX(-640px);transition:none}
+#cable{transition:opacity .45s}
+.road-dash{transition:stroke-dashoffset .3s}
+.scene.driving .road-dash{animation:dashmove .45s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-76}}
+.scene-badge{position:absolute;top:66px;right:14px;z-index:3;display:inline-flex;align-items:center;gap:8px;background:rgba(10,8,4,.88);border:1px solid rgba(255,170,0,.65);color:var(--amber);font-family:"Barlow Condensed",Archivo,sans-serif;font-weight:700;font-size:20px;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.scene-badge[hidden]{display:none}
+.scene-badge.pop{animation:badgepop .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes badgepop{from{opacity:0;transform:translateY(-10px) scale(.8)}to{opacity:1;transform:none}}
+.triage{padding:18px;border-top:1px solid var(--line);background:rgba(255,255,255,.02)}
+.triage-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.triage-head h3{font-family:"Barlow Condensed",Archivo,sans-serif;font-weight:800;font-style:italic;font-size:34px;line-height:1;text-transform:uppercase}
+.triage-head p{color:var(--muted);font-size:13.5px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.chip{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line2);background:rgba(255,255,255,.04);border-radius:14px;padding:11px 13px;min-height:54px;font-weight:700;font-size:14.5px;line-height:1.25;transition:border-color .2s,background .2s,transform .15s;width:100%}
+.chip:hover{border-color:rgba(255,150,0,.6);transform:translateY(-1px)}
+.chip:active{transform:scale(.98)}
+.chip .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,150,0,.14);border:1px solid rgba(255,150,0,.35);color:var(--amber)}
+.chip .ic svg{width:20px;height:20px}
+.chip.sel{border-color:var(--fire);background:linear-gradient(135deg,rgba(255,179,0,.22),rgba(230,46,4,.16));box-shadow:0 0 0 1px var(--fire),0 12px 30px rgba(255,106,0,.25);color:#fff}
+.chip.sel .ic{background:linear-gradient(135deg,var(--fire2),var(--fire));color:#1a0c00;border-color:transparent}
+@media(max-width:420px){.chip{font-size:13.5px;padding:10px}.chip .ic{width:30px;height:30px}}
+.triage-result{margin-top:13px;border:1px dashed rgba(255,194,28,.5);background:rgba(255,170,0,.06);border-radius:14px;padding:13px 16px}
+.triage-result .need-label{display:block;color:var(--dim);font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.triage-result b{font-family:"Barlow Condensed",Archivo,sans-serif;font-weight:800;font-style:italic;font-size:31px;line-height:1.05;text-transform:uppercase;color:var(--amber)}
+.triage-result p{color:var(--muted);font-size:14px;margin-top:3px}
+.triage-result p b{font:inherit;color:#fff;text-transform:none;letter-spacing:0}
+.triage-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:520px){.triage-fields{grid-template-columns:1fr}}
+.triage-fields label{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.triage-fields input{width:100%;background:rgba(255,255,255,.045);border:1px solid var(--line2);border-radius:12px;padding:13px 14px;font-size:16px;min-height:50px;color:#fff;transition:border-color .2s,box-shadow .2s}
+.triage-fields input:focus{outline:none;border-color:var(--fire);box-shadow:0 0 0 3px rgba(255,106,0,.25)}
+.triage-fields input::placeholder{color:#6d6a63}
+.triage-preview{margin-top:12px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--muted);white-space:pre-line;word-break:break-word}
+.triage-preview b{color:var(--amber);display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}
+.triage-btn{width:100%;margin-top:12px}
+.triage-fine{color:var(--dim);font-size:12.5px;margin-top:9px;text-align:center}
+
+/* counters */
+.stats{position:relative;margin-top:44px;border-block:1px solid var(--line);background:rgba(255,255,255,.02)}
+.stats-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:24px 18px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{font-family:"Barlow Condensed",Archivo,sans-serif;font-style:italic;font-weight:800;font-size:clamp(38px,5vw,56px);line-height:1;display:block}
+.stat b span{font-size:inherit;color:inherit}
+.stat>span{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:640px){.stats-in{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}}
+
+/* marquee */
+.marquee{overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#160a02,#0d0d0f 30%,#0d0d0f 70%,#160a02);padding:15px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-track{display:flex;gap:0;width:max-content;animation:mq 26s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-track span{font-family:"Barlow Condensed",Archivo,sans-serif;font-weight:700;font-style:italic;font-size:24px;letter-spacing:.1em;text-transform:uppercase;padding:0 20px;white-space:nowrap;color:var(--silver)}
+.mq-track span i{color:var(--fire);font-style:normal;padding-right:40px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:84px 0}
+.sec-head{max-width:760px;margin-bottom:40px}
+.sec-kicker{color:var(--fire2);font-weight:800;font-size:13px;letter-spacing:.24em;text-transform:uppercase}
+h2{font-size:clamp(42px,6vw,68px);font-weight:800;font-style:italic;margin-top:10px}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:17px}
+.reveal{opacity:1}
+.reveal.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:.35;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:940px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.svc-grid{grid-template-columns:1fr}}
+.svc{position:relative;text-align:left;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(160deg,var(--panel2),var(--panel) 60%);padding:26px 24px 22px;overflow:hidden;transition:border-color .25s,box-shadow .25s;transform-style:preserve-3d;min-height:196px;width:100%}
+.svc::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at var(--mx,50%) var(--my,0%),rgba(255,140,0,.16),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.svc:hover::before,.svc.sel::before{opacity:1}
+.svc:hover{border-color:rgba(255,150,0,.5)}
+.svc.sel{border-color:var(--fire);box-shadow:0 0 0 1px var(--fire),0 18px 44px rgba(255,106,0,.22)}
+.svc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,150,0,.22),rgba(230,46,4,.12));border:1px solid rgba(255,150,0,.4);color:var(--amber);margin-bottom:16px}
+.svc h3{font-family:"Barlow Condensed",Archivo,sans-serif;font-weight:700;font-style:italic;font-size:29px;text-transform:uppercase;letter-spacing:.03em;line-height:1}
+.svc p{color:var(--muted);font-size:14.5px;margin-top:8px}
+.svc .pick{margin-top:16px;display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:var(--fire2);letter-spacing:.04em}
+.svc .check{position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--fire2),var(--fire));color:#1a0c00;display:grid;place-items:center;font-weight:900;opacity:0;transform:scale(.5);transition:.25s}
+.svc.sel .check{opacity:1;transform:scale(1)}
+
+/* tree section */
+.tree-sec{background:radial-gradient(800px 440px at 85% 0%,rgba(47,191,113,.13),transparent 60%),radial-gradient(700px 400px at 5% 100%,rgba(255,106,0,.12),transparent 60%),#0a0c0a;border-block:1px solid var(--line)}
+.tree-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+@media(max-width:940px){.tree-grid{grid-template-columns:1fr}}
+.price-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+@media(max-width:480px){.price-cards{grid-template-columns:1fr}}
+.price-card{text-align:left;border:1px solid var(--line2);border-radius:20px;background:linear-gradient(165deg,#171a17,#101210);padding:24px;transition:.25s;width:100%;position:relative}
+.price-card:hover{border-color:rgba(123,227,168,.6);transform:translateY(-2px)}
+.price-card.sel{border-color:var(--green);box-shadow:0 0 0 1px var(--green),0 18px 44px rgba(47,191,113,.2)}
+.price-card .amt{font-family:"Barlow Condensed",Archivo,sans-serif;font-style:italic;font-weight:800;font-size:64px;line-height:.95}
+.price-card .what{font-family:"Barlow Condensed",Archivo,sans-serif;font-weight:700;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:#7be3a8;margin-top:4px}
+.price-card p{color:var(--muted);font-size:14px;margin-top:8px}
+.date-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:480px){.date-row{grid-template-columns:1fr}}
+.date-card{text-align:left;border:1px solid var(--line2);border-radius:16px;background:rgba(255,255,255,.03);padding:16px 18px;transition:.25s;width:100%}
+.date-card:hover{border-color:rgba(255,180,0,.6)}
+.date-card.sel{border-color:var(--amber);background:rgba(255,170,0,.09);box-shadow:0 0 0 1px var(--amber)}
+.date-card small{display:block;color:var(--dim);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:11.5px}
+.date-card b{font-family:"Barlow Condensed",Archivo,sans-serif;font-weight:700;font-size:27px;letter-spacing:.03em;text-transform:uppercase}
+.rules{list-style:none;margin-top:24px;display:grid;gap:11px}
+.rules li{display:flex;gap:11px;color:var(--muted);font-size:15.5px;align-items:flex-start}
+.rules li b{color:#fff}
+.rules .dot{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(47,191,113,.16);border:1px solid rgba(47,191,113,.5);color:#7be3a8;display:grid;place-items:center;font-size:12px;font-weight:900;margin-top:1px}
+.tree-total{margin-top:26px;border:1px dashed rgba(255,194,28,.5);background:rgba(255,170,0,.06);border-radius:16px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.tree-total small{color:var(--muted);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;display:block}
+.tree-total .sum{font-family:"Barlow Condensed",Archivo,sans-serif;font-style:italic;font-weight:800;font-size:48px;line-height:1;color:var(--amber)}
+.tree-total p{color:var(--muted);font-size:14px;max-width:30ch}
+
+/* payment */
+.pay-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.pay{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);background:linear-gradient(160deg,var(--panel2),var(--panel));border-radius:14px;padding:15px 20px;font-weight:800;font-size:16px;letter-spacing:.02em;transition:.2s}
+.pay:hover{border-color:rgba(255,150,0,.55);transform:translateY(-2px)}
+.pay i{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--fire2),var(--red));flex:none}
+.pay-note{color:var(--muted);margin-top:18px;font-size:15px}
+.pay-note b{color:#fff}
+
+/* form */
+.form-sec{background:radial-gradient(760px 420px at 10% 0%,rgba(255,106,0,.14),transparent 60%),#0a0a0c;border-top:1px solid var(--line)}
+.form-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:start}
+@media(max-width:940px){.form-grid{grid-template-columns:1fr}}
+.call-cards{display:grid;gap:14px;margin-top:26px}
+.call-card{display:flex;align-items:center;gap:16px;border:1px solid var(--line2);border-radius:18px;background:linear-gradient(160deg,var(--panel2),var(--panel));padding:20px;transition:.22s}
+.call-card:hover{border-color:rgba(255,150,0,.6);transform:translateY(-2px)}
+.call-card .ic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--fire2),var(--red));color:#1a0c00;box-shadow:0 10px 26px rgba(255,106,0,.4)}
+.call-card small{display:block;color:var(--dim);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:11.5px}
+.call-card b{font-family:"Barlow Condensed",Archivo,sans-serif;font-weight:700;font-size:34px;letter-spacing:.04em;line-height:1.05}
+.call-card .go{margin-left:auto;color:var(--fire2);font-weight:800;font-size:14px;white-space:nowrap}
+form{border:1px solid var(--line2);border-radius:22px;background:linear-gradient(170deg,#161618,#101012);padding:28px;box-shadow:var(--shadow)}
+@media(max-width:520px){form{padding:20px}}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.f-row{grid-template-columns:1fr}}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;background:rgba(255,255,255,.045);border:1px solid var(--line2);border-radius:12px;padding:14px 15px;font-size:16px;min-height:52px;transition:border-color .2s,box-shadow .2s;color:#fff}
+.field textarea{min-height:88px;resize:vertical}
+.field select option{background:#17171a}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--fire);box-shadow:0 0 0 3px rgba(255,106,0,.25)}
+.field input::placeholder,.field textarea::placeholder{color:#6d6a63}
+.summary{border:1px dashed rgba(255,194,28,.45);background:rgba(255,170,0,.05);border-radius:14px;padding:15px 17px;font-size:14.5px;color:var(--muted);margin:4px 0 18px;white-space:pre-line;word-break:break-word}
+.summary b{color:var(--amber);display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.form-btns{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+@media(max-width:520px){.form-btns{grid-template-columns:1fr}}
+.form-fine{color:var(--dim);font-size:13.5px;margin-top:14px;text-align:center}
+
+footer{border-top:1px solid var(--line);padding:44px 0 40px;background:#060607}
+.foot{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.foot p{color:var(--dim);font-size:14px}
+.foot .nums{display:flex;gap:18px;flex-wrap:wrap}
+.foot .nums a{font-weight:800;color:var(--silver);padding:8px 2px}
+.foot .nums a:hover{color:var(--amber)}
+
+/* mobile bar */
+.mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;gap:10px;padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(8,8,9,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line2)}
+.mobile-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;font-weight:800;font-size:15px;padding:15px 6px;min-height:54px;text-align:center}
+.mobile-bar .call{background:linear-gradient(135deg,var(--fire2),var(--fire) 55%,var(--red));color:#1a0c00;box-shadow:0 10px 28px rgba(255,106,0,.4)}
+.mobile-bar .text{background:rgba(255,255,255,.08);border:1px solid var(--line2);color:#fff}
+@media(max-width:860px){.mobile-bar{display:flex}}
+
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);z-index:80;background:#1c1c1f;border:1px solid rgba(255,170,0,.55);color:#fff;font-weight:700;font-size:14.5px;padding:13px 20px;border-radius:999px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.35s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:861px){.toast{bottom:32px}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal.in{animation:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Aces Towing home"><b class="fire-text">ACES</b><span>TOWING</span></a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#trees">Tree removal</a>
+      <a href="#pay">Payment</a>
+      <a href="#request">Request a tow</a>
+      <a class="nav-call magnetic" href="tel:+14319982237">Call 431-998-2237</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><i></i> Winnipeg, Manitoba</span>
+        <h1 class="display"><span class="fire-text">Aces</span><span class="row2 silver-text">Towing</span></h1>
+        <div class="swap" id="heroSwap">
+          <p class="hero-sub" id="heroSub">Stuck, dead battery, locked out, or sitting in a snowbank. <b>Flat deck tows and roadside help</b> from Terry Scott and the Aces Towing crew. Call or text and get rolling again.</p>
+        </div>
+        <div class="mode-switch" role="tablist" aria-label="Choose a service">
+          <button type="button" id="modeTow" class="on" role="tab" aria-selected="true">Towing and roadside</button>
+          <button type="button" id="modeTree" role="tab" aria-selected="false">Christmas tree removal</button>
+        </div>
+        <div class="hero-ctas">
+          <a class="btn btn-fire magnetic" href="tel:+14319982237" id="heroCall">Call 431-998-2237</a>
+          <a class="btn btn-ghost magnetic" href="#request" id="heroCta2">Request a tow</a>
+        </div>
+        <p class="hero-note">Two lines, call or text: <b>431-998-2237</b> or <b>431-996-2237</b></p>
+      </div>
+
+      <div class="scene-card">
+        <div class="scene-head"><span class="live"><i></i> Stuck right now?</span><span id="triageStatus">Tap your situation</span></div>
+        <svg class="scene" viewBox="0 118 900 282" role="img" aria-label="Animated flat deck tow truck with flashing amber lights arriving to help a car stuck in the snow">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131a26"/><stop offset=".65" stop-color="#0b0e14"/><stop offset="1" stop-color="#08090c"/></linearGradient>
+            <linearGradient id="deckG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f47"/><stop offset="1" stop-color="#17191d"/></linearGradient>
+            <linearGradient id="cabG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2e34"/><stop offset=".55" stop-color="#141518"/><stop offset="1" stop-color="#0b0b0d"/></linearGradient>
+            <linearGradient id="beamG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></linearGradient>
+            <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb300" stop-opacity=".85"/><stop offset="1" stop-color="#ffb300" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="900" height="400" fill="url(#sky)"/>
+          <circle cx="792" cy="152" r="24" fill="#e8ecf2" opacity=".9"/>
+          <circle cx="781" cy="145" r="22" fill="#131a26" opacity=".55"/>
+          <g fill="#0d141d">
+            <path d="M0 300 L40 190 L80 300 Z"/><path d="M52 300 L96 168 L140 300 Z"/><path d="M760 300 L806 176 L852 300 Z"/><path d="M828 300 L866 206 L900 300 Z"/>
+          </g>
+          <g fill="#dfe7ef" opacity=".85">
+            <path d="M84 196 L96 168 L108 196 L100 192 L96 198 L92 192 Z"/><path d="M794 202 L806 176 L818 202 L810 198 L806 204 L802 198 Z"/>
+          </g>
+          <rect y="298" width="900" height="102" fill="#0a0b0e"/>
+          <path d="M0 298 Q220 286 450 296 T900 292 L900 316 Q640 306 420 312 T0 318 Z" fill="#c9d4df" opacity=".16"/>
+          <g stroke="#ffb300" stroke-width="5" stroke-dasharray="42 34" opacity=".5"><line class="road-dash" x1="0" y1="352" x2="900" y2="352"/></g>
+          <ellipse cx="300" cy="338" rx="270" ry="16" fill="#000" opacity=".55"/>
+          <polygon class="beam" points="118,262 0,300 0,338 118,286" fill="url(#beamG)"/>
+
+          <!-- truck -->
+          <g id="truck">
+            <path d="M300 252 L596 292 L600 306 L306 272 Z" fill="url(#deckG)" stroke="#4a505a" stroke-width="2"/>
+            <g stroke="#565d68" stroke-width="3"><line x1="340" y1="258" x2="344" y2="274"/><line x1="410" y1="266" x2="414" y2="282"/><line x1="480" y1="274" x2="484" y2="290"/><line x1="545" y1="282" x2="549" y2="298"/></g>
+            <rect x="150" y="272" width="330" height="26" rx="6" fill="#101114" stroke="#33373f" stroke-width="2"/>
+            <path d="M108 298 L112 224 Q114 208 132 205 L196 198 Q214 196 228 210 L262 240 Q300 246 304 262 L306 298 Z" fill="url(#cabG)" stroke="#454b55" stroke-width="2"/>
+            <path d="M132 216 L192 210 Q206 209 216 219 L240 240 L134 242 Z" fill="#9fc4d8" opacity=".8"/>
+            <path d="M112 252 L306 252" stroke="#ff6a00" stroke-width="5"/>
+            <text x="208" y="290" font-family="Barlow Condensed, sans-serif" font-weight="800" font-style="italic" font-size="30" fill="#ffb300" letter-spacing="2">ACES</text>
+            <rect x="100" y="258" width="18" height="16" rx="4" fill="#ffd76a"/>
+            <rect x="104" y="292" width="34" height="12" rx="4" fill="#2c2f35"/>
+            <g>
+              <circle cx="176" cy="306" r="30" fill="#0a0a0b" stroke="#3a3f47" stroke-width="4"/><circle cx="176" cy="306" r="13" fill="#c8ccd4"/><circle cx="176" cy="306" r="5" fill="#555b64"/>
+              <circle cx="398" cy="306" r="30" fill="#0a0a0b" stroke="#3a3f47" stroke-width="4"/><circle cx="398" cy="306" r="13" fill="#c8ccd4"/><circle cx="398" cy="306" r="5" fill="#555b64"/>
+              <circle cx="468" cy="306" r="30" fill="#0a0a0b" stroke="#3a3f47" stroke-width="4"/><circle cx="468" cy="306" r="13" fill="#c8ccd4"/><circle cx="468" cy="306" r="5" fill="#555b64"/>
+            </g>
+            <rect x="168" y="186" width="104" height="12" rx="6" fill="#1c1e22" stroke="#454b55" stroke-width="2"/>
+            <circle class="beacon" cx="192" cy="192" r="26" fill="url(#glow)"/>
+            <circle class="beacon b2" cx="248" cy="192" r="26" fill="url(#glow)"/>
+            <rect class="beacon" x="182" y="187" width="20" height="10" rx="4" fill="#ffc21c"/>
+            <rect class="beacon b2" x="238" y="187" width="20" height="10" rx="4" fill="#ff8a00"/>
+            <g fill="#ffb300"><circle class="beacon" cx="330" cy="292" r="4"/><circle class="beacon b2" cx="430" cy="292" r="4"/><circle class="beacon" cx="530" cy="292" r="4"/></g>
+            <circle cx="316" cy="248" r="11" fill="#22252b" stroke="#ffb300" stroke-width="3"/>
+          <g id="treeLoad" opacity="0">
+            <g fill="#1e6b3e"><path d="M0 0 L26 -52 L52 0 Z"/><path d="M6 -26 L26 -70 L46 -26 Z"/><path d="M12 -48 L26 -84 L40 -48 Z"/></g>
+            <rect x="21" y="0" width="10" height="14" fill="#5a3d22"/>
+            <g fill="#fff" opacity=".85"><circle cx="20" cy="-58" r="3"/><circle cx="34" cy="-38" r="3"/><circle cx="24" cy="-18" r="3"/></g>
+          </g>
+          </g>
+
+          <line id="cable" x1="316" y1="248" x2="670" y2="284" stroke="#e8c877" stroke-width="3.5" stroke-dasharray="7 5" opacity="0"/>
+          <g id="car" transform="translate(664 246)">
+            <ellipse cx="72" cy="66" rx="86" ry="10" fill="#000" opacity=".5"/>
+            <path d="M4 58 Q2 40 20 36 L44 20 Q54 12 72 12 L104 12 Q120 12 132 24 L146 36 Q160 40 158 54 Q157 62 146 62 L132 62 A17 17 0 0 0 98 62 L58 62 A17 17 0 0 0 24 62 L14 62 Q4 62 4 58 Z" fill="#8f97a3" stroke="#d4d9e1" stroke-width="2"/>
+            <path d="M50 24 Q58 17 72 17 L82 17 L82 34 L42 34 Z" fill="#2c3a46"/>
+            <path d="M88 17 L102 17 Q114 17 124 27 L132 34 L88 34 Z" fill="#2c3a46"/>
+            <rect x="2" y="44" width="12" height="8" rx="3" fill="#ffd76a"/>
+            <rect x="148" y="42" width="10" height="8" rx="3" fill="#e62e04"/>
+            <circle cx="41" cy="62" r="15" fill="#0a0a0b" stroke="#4a505a" stroke-width="3"/><circle cx="41" cy="62" r="6" fill="#c8ccd4"/>
+            <circle cx="115" cy="62" r="15" fill="#0a0a0b" stroke="#4a505a" stroke-width="3"/><circle cx="115" cy="62" r="6" fill="#c8ccd4"/>
+            <path d="M-6 70 Q40 58 84 68 T168 66 L168 78 L-6 78 Z" fill="#dfe7ef" opacity=".9"/>
+          </g>
+</svg>
+        <div class="scene-badge" id="sceneBadge" hidden></div>
+        <div class="triage">
+          <div class="triage-head">
+            <h3>Stuck <span class="fire-text">right now?</span></h3>
+            <p>Tap what's happening, we match the service.</p>
+          </div>
+          <div class="chips" id="situationChips" role="group" aria-label="What is happening with your vehicle"></div>
+          <div class="triage-result" aria-live="polite">
+            <span class="need-label">You need</span>
+            <b id="triageService">Pick a situation above</b>
+            <p id="triageTip">The truck rolls in, you get the right service, a tip for while you wait, and a ready to send text.</p>
+          </div>
+          <div class="triage-fields">
+            <div>
+              <label for="triageWhere">Where are you?</label>
+              <input id="triageWhere" type="text" autocomplete="street-address" placeholder="Street or nearest intersection">
+            </div>
+            <div>
+              <label for="triageVehicle">Your vehicle</label>
+              <input id="triageVehicle" type="text" placeholder="e.g. grey 2018 Civic">
+            </div>
+          </div>
+          <div class="triage-preview"><b>Your text to 431-998-2237</b><span id="triagePreview"></span></div>
+          <a class="btn btn-fire magnetic triage-btn" id="triageTextBtn" href="sms:+14319982237">Text this to Aces</a>
+          <p class="triage-fine">Opens your messaging app with the message filled in. You hit send. Or call <a href="tel:+14319982237" style="color:var(--amber);font-weight:700">431-998-2237</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stats-in">
+        <div class="stat"><b class="fire-text"><span data-count="6">0</span></b><span>Roadside services</span></div>
+        <div class="stat"><b class="fire-text"><span data-count="2">0</span></b><span>Call or text lines</span></div>
+        <div class="stat"><b class="fire-text"><span data-count="5">0</span></b><span>Ways to pay</span></div>
+        <div class="stat"><b class="fire-text"><span data-count="2">0</span></b><span>Tree pickup dates</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">What we do</span>
+      <h2 class="display">Roadside help, <span class="fire-text">handled</span></h2>
+      <p>Pick what you need and it drops straight into the request form below. Then text it over, or just call. Either line works.</p>
+    </div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<section class="tree-sec" id="trees">
+  <div class="wrap">
+    <div class="tree-grid">
+      <div class="reveal">
+        <span class="sec-kicker" style="color:#7be3a8">Seasonal, Winnipeg only</span>
+        <h2 class="display">Christmas tree <span class="fire-text">removal</span></h2>
+        <p style="color:var(--muted);margin-top:14px;font-size:17px;max-width:54ch">Holidays done, tree still standing in the corner. Book a pickup date, leave it where we can reach it, and we haul it away. No hauling, no mess, no stress on your end.</p>
+        <div class="price-cards" role="group" aria-label="How many trees">
+          <button type="button" class="price-card sel" data-trees="1" data-price="15" aria-pressed="true">
+            <span class="amt silver-text">$15</span><span class="what" style="display:block">One tree</span>
+            <p>Single real Christmas tree, picked up at your address.</p>
+          </button>
+          <button type="button" class="price-card" data-trees="2" data-price="25" aria-pressed="false">
+            <span class="amt silver-text">$25</span><span class="what" style="display:block">Two trees</span>
+            <p>Two real trees at the same address. Better deal, same trip.</p>
+          </button>
+        </div>
+        <div class="date-row" role="group" aria-label="Pickup date">
+          <button type="button" class="date-card sel" data-date="Monday, December 28, 2026" aria-pressed="true"><small>Pickup date</small><b>Mon, Dec 28, 2026</b></button>
+          <button type="button" class="date-card" data-date="Monday, January 4, 2027" aria-pressed="false"><small>Pickup date</small><b>Mon, Jan 4, 2027</b></button>
+        </div>
+        <div class="tree-total">
+          <div><small>Your total</small><span class="sum" id="treeSum">$15</span></div>
+          <p id="treeSumNote">One tree on Monday, December 28, 2026. E-transfer payment for tree removal.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 class="display" style="font-size:34px;font-style:italic;font-weight:700">Before you book</h3>
+        <ul class="rules">
+          <li><span class="dot">✓</span><span><b>Winnipeg city limits only</b> for tree removal pickups.</span></li>
+          <li><span class="dot">✓</span><span><b>Real Christmas trees only.</b> Artificial trees stay with you.</span></li>
+          <li><span class="dot">✓</span><span>Trees must be <b>decoration-free</b> and <b>easily accessible</b> when we arrive.</span></li>
+          <li><span class="dot">✓</span><span><b>E-transfer payments only</b> for tree removal.</span></li>
+          <li><span class="dot">✓</span><span>Two pickup dates: <b>Monday, December 28, 2026</b> and <b>Monday, January 4, 2027</b>. Reserve your date early.</span></li>
+        </ul>
+        <div class="hero-ctas">
+          <a class="btn btn-fire magnetic" href="#request" id="bookTree">Reserve my date</a>
+          <a class="btn btn-ghost magnetic" href="tel:+14319962237">Call 431-996-2237</a>
+        </div>
+        <p class="hero-note">Questions first? Call or text <b>431-998-2237</b> or <b>431-996-2237</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pay" style="padding-bottom:70px">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:26px">
+      <span class="sec-kicker">Payment</span>
+      <h2 class="display">Pay how <span class="fire-text">you like</span></h2>
+    </div>
+    <div class="pay-row reveal">
+      <span class="pay"><i></i>Cash</span>
+      <span class="pay"><i></i>Debit</span>
+      <span class="pay"><i></i>E-transfer</span>
+      <span class="pay"><i></i>Visa</span>
+      <span class="pay"><i></i>Mastercard</span>
+    </div>
+    <p class="pay-note reveal">Towing and roadside work takes all five. <b>Christmas tree removal is e-transfer only.</b></p>
+  </div>
+</section>
+
+<section class="form-sec" id="request">
+  <div class="wrap">
+    <div class="form-grid">
+      <div class="reveal">
+        <span class="sec-kicker">Get rolling</span>
+        <h2 class="display">Request a tow, <span class="fire-text">or book a tree</span></h2>
+        <p style="color:var(--muted);margin-top:14px;font-size:17px;max-width:50ch">Fill this in and it opens as a ready to send text to Aces Towing. Nothing to sign up for, no account, just your details in one message.</p>
+        <div class="call-cards">
+          <a class="call-card" href="tel:+14319982237">
+            <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+            <span><small>Call or text, line one</small><b>431-998-2237</b></span><span class="go">Call now</span>
+          </a>
+          <a class="call-card" href="tel:+14319962237">
+            <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+            <span><small>Call or text, line two</small><b>431-996-2237</b></span><span class="go">Call now</span>
+          </a>
+        </div>
+        <p class="hero-note" style="margin-top:20px">Aces Towing, Terry Scott, Winnipeg, Manitoba.</p>
+      </div>
+
+      <form id="reqForm" class="reveal" novalidate>
+        <div class="f-row">
+          <div class="field"><label for="fName">Your name</label><input id="fName" type="text" autocomplete="name" placeholder="Name"></div>
+          <div class="field"><label for="fPhone">Your phone</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="204-555-0100"></div>
+        </div>
+        <div class="field">
+          <label for="fService">What do you need?</label>
+          <select id="fService"></select>
+        </div>
+        <div class="field" id="treeFields" hidden>
+          <label for="fTreeDetail">Tree pickup</label>
+          <input id="fTreeDetail" type="text" readonly>
+        </div>
+        <div class="field"><label for="fWhere" id="whereLabel">Where are you?</label><input id="fWhere" type="text" autocomplete="street-address" placeholder="Street, neighbourhood, or nearest intersection"></div>
+        <div class="field"><label for="fDetails">Anything else we should know?</label><textarea id="fDetails" placeholder="Vehicle, what happened, where it needs to go"></textarea></div>
+        <div class="summary"><b>Your text to 431-998-2237</b><span id="summaryText"></span></div>
+        <div class="form-btns">
+          <button type="submit" class="btn btn-fire magnetic">Text this to Aces</button>
+          <a class="btn btn-ghost magnetic" href="tel:+14319982237">Call instead</a>
+        </div>
+        <p class="form-fine">Opens your messaging app with the message filled in. You hit send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="logo" href="#top"><b class="fire-text">ACES</b><span>TOWING</span></a>
+      <p style="margin-top:10px">Winnipeg, Manitoba. Demo website by falcon builds.</p>
+    </div>
+    <div class="nums">
+      <a href="tel:+14319982237">431-998-2237</a>
+      <a href="tel:+14319962237">431-996-2237</a>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="call" href="tel:+14319982237">Call 431-998-2237</a>
+  <a class="text" href="sms:+14319962237">Text 431-996-2237</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $ = function(s,c){return (c||document).querySelector(s)};
+var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* ---------- data ---------- */
+var ICONS = {
+  deck:'<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16h13l7 3"/><path d="M3 16V9h6l3 4h3"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="16.5" cy="18.5" r="2"/><path d="M8.5 18.5h6"/></svg>',
+  boost:'<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="17" height="10" rx="2"/><path d="M22 11v4"/><path d="M11 9.5 8.5 13H11l-1.5 3.5"/></svg>',
+  lock:'<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>',
+  tire:'<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.2 4.2M14.2 14.2l4.2 4.2M18.4 5.6l-4.2 4.2M9.8 14.2l-4.2 4.2"/></svg>',
+  fuel:'<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h14"/><path d="M15 9h2a2 2 0 0 1 2 2v5a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L20 6"/><rect x="8" y="6" width="4" height="4" rx="1"/></svg>',
+  winch:'<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3.4"/><path d="M8.5 8.5 17 17"/><path d="M17 13v4h-4"/><path d="M13 21a4 4 0 0 1 8 0"/></svg>'
+};
+var SERVICES = [
+  {id:"flat-deck", icon:"deck", name:"Flat deck tows", blurb:"Your vehicle rides up on the deck, all four wheels off the ground. The clean way to move a car that will not run.", placeholder:"Vehicle and where it needs to go"},
+  {id:"boost", icon:"boost", name:"Boosts", blurb:"Dead battery on a cold Winnipeg morning. We come to you, boost it, and get you started.", placeholder:"Vehicle and where it is parked"},
+  {id:"lockout", icon:"lock", name:"Lockouts", blurb:"Keys locked inside. We get you back into your vehicle without the drama.", placeholder:"Vehicle make and colour"},
+  {id:"tire", icon:"tire", name:"Tire changes and air", blurb:"Flat tire swapped for your spare, or air put back in a low tire so you can get moving.", placeholder:"Which tire, and do you have a spare?"},
+  {id:"fuel", icon:"fuel", name:"Fuel delivery", blurb:"Ran it dry. Fuel brought out to where you are stopped so you can reach a station.", placeholder:"Vehicle and where you are stopped"},
+  {id:"winch", icon:"winch", name:"Winch outs", blurb:"In a ditch, a snowbank, or stuck where you should not be. The winch pulls you back to solid ground.", placeholder:"How stuck is it, and where?"}
+];
+
+/* ---------- state ---------- */
+var state = { mode:"tow", service:"flat-deck", trees:1, price:15, date:"Monday, December 28, 2026" };
+
+/* ---------- toast ---------- */
+var toastEl = $("#toast"), toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3200);
+}
+
+/* ---------- marquee ---------- */
+var mqItems = SERVICES.map(function(s){return s.name}).concat(["Christmas tree removal","Call or text 431-998-2237"]);
+var mqHTML = mqItems.map(function(t){return "<span>"+t+" <i>◆</i></span>"}).join("");
+$("#mq").innerHTML = mqHTML + mqHTML;
+
+/* ---------- service cards ---------- */
+var grid = $("#svcGrid");
+SERVICES.forEach(function(s, i){
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "svc reveal" + (s.id === state.service ? " sel" : "");
+  b.dataset.service = s.id;
+  b.setAttribute("aria-pressed", s.id === state.service ? "true" : "false");
+  b.style.transitionDelay = (i % 3) * 70 + "ms";
+  b.innerHTML = '<span class="check">✓</span><span class="ic">'+ICONS[s.icon]+'</span><h3>'+s.name+'</h3><p>'+s.blurb+'</p><span class="pick">Pick this one →</span>';
+  b.addEventListener("click", function(){
+    setMode("tow", false);
+    selectService(s.id);
+    toast(s.name + " added to your request below.");
+    document.getElementById("request").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+  });
+  b.addEventListener("pointermove", function(e){
+    var r = b.getBoundingClientRect();
+    b.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+    b.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+    if (!reduced && window.matchMedia("(hover:hover)").matches){
+      var rx = ((e.clientY - r.top) / r.height - .5) * -6;
+      var ry = ((e.clientX - r.left) / r.width - .5) * 6;
+      b.style.transform = "perspective(800px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-3px)";
+    }
+  });
+  b.addEventListener("pointerleave", function(){ b.style.transform = ""; });
+  grid.appendChild(b);
+});
+
+/* ---------- form ---------- */
+var fService = $("#fService");
+SERVICES.forEach(function(s){
+  var o = document.createElement("option"); o.value = s.id; o.textContent = s.name; fService.appendChild(o);
+});
+var treeOpt = document.createElement("option");
+treeOpt.value = "tree"; treeOpt.textContent = "Christmas tree removal";
+fService.appendChild(treeOpt);
+fService.value = state.service;
+
+function currentServiceName(){
+  if (state.mode === "tree") return "Christmas tree removal";
+  var s = SERVICES.filter(function(x){return x.id === state.service})[0];
+  return s ? s.name : "Towing";
+}
+function buildMessage(){
+  var name = $("#fName").value.trim();
+  var phone = $("#fPhone").value.trim();
+  var where = $("#fWhere").value.trim();
+  var details = $("#fDetails").value.trim();
+  var lines = [];
+  if (state.mode === "tree"){
+    lines.push("Hi Aces Towing, I would like to book Christmas tree removal.");
+    lines.push((state.trees === 1 ? "One tree" : "Two trees at the same address") + " for $" + state.price + " on " + state.date + ".");
+    if (where) lines.push("Address: " + where);
+    lines.push("Real tree, decoration-free and easily accessible. E-transfer payment.");
+  } else {
+    lines.push("Hi Aces Towing, I need: " + currentServiceName() + ".");
+    if (where) lines.push("Location: " + where);
+  }
+  if (details) lines.push("Details: " + details);
+  if (name) lines.push("Name: " + name);
+  if (phone) lines.push("My phone: " + phone);
+  return lines.join("\n");
+}
+function refreshForm(){
+  $("#summaryText").textContent = buildMessage();
+  var isTree = state.mode === "tree";
+  $("#treeFields").hidden = !isTree;
+  $("#whereLabel").textContent = isTree ? "Pickup address in Winnipeg" : "Where are you?";
+  $("#fWhere").placeholder = isTree ? "Street address for the pickup" : "Street, neighbourhood, or nearest intersection";
+  if (isTree){
+    $("#fTreeDetail").value = (state.trees === 1 ? "One tree, $15" : "Two trees, $25") + " · " + state.date;
+    $("#fDetails").placeholder = "Where the tree will be, driveway, front yard, back lane";
+  } else {
+    var s = SERVICES.filter(function(x){return x.id === state.service})[0];
+    if (s) $("#fDetails").placeholder = s.placeholder;
+  }
+}
+["fName","fPhone","fWhere","fDetails"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", refreshForm);
+});
+fService.addEventListener("change", function(){
+  if (fService.value === "tree"){ setMode("tree", false); }
+  else { setMode("tow", false); selectService(fService.value, true); }
+  refreshForm();
+});
+$("#reqForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var msg = buildMessage();
+  window.location.href = "sms:+14319982237?&body=" + encodeURIComponent(msg);
+  toast("Opening your texts with the message ready to send.");
+});
+
+function selectService(id, skipSelectSync){
+  state.service = id;
+  $$(".svc").forEach(function(c){
+    var on = c.dataset.service === id;
+    c.classList.toggle("sel", on);
+    c.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  if (!skipSelectSync) fService.value = id;
+  refreshForm();
+}
+
+/* ---------- tree selectors ---------- */
+function refreshTree(){
+  $("#treeSum").textContent = "$" + state.price;
+  $("#treeSumNote").textContent = (state.trees === 1 ? "One tree" : "Two trees at the same address") + " on " + state.date + ". E-transfer payment for tree removal.";
+  refreshForm();
+}
+$$(".price-card").forEach(function(c){
+  c.addEventListener("click", function(){
+    state.trees = parseInt(c.dataset.trees, 10);
+    state.price = parseInt(c.dataset.price, 10);
+    $$(".price-card").forEach(function(x){
+      var on = x === c;
+      x.classList.toggle("sel", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    setMode("tree", false);
+    refreshTree();
+  });
+});
+$$(".date-card").forEach(function(c){
+  c.addEventListener("click", function(){
+    state.date = c.dataset.date;
+    $$(".date-card").forEach(function(x){
+      var on = x === c;
+      x.classList.toggle("sel", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    setMode("tree", false);
+    refreshTree();
+  });
+});
+$("#bookTree").addEventListener("click", function(){
+  setMode("tree", false);
+  toast("Tree pickup added. Add your address and text it over.");
+});
+
+/* ---------- mode switch ---------- */
+var COPY = {
+  tow: {
+    sub: 'Stuck, dead battery, locked out, or sitting in a snowbank. <b>Flat deck tows and roadside help</b> from Terry Scott and the Aces Towing crew. Call or text and get rolling again.',
+    cta2: "Request a tow", href2: "#request"
+  },
+  tree: {
+    sub: 'Post-holiday cleanup, handled. <b>Christmas tree removal in Winnipeg, $15 for one tree or $25 for two</b> at the same address, on December 28 and January 4. Reserve your date.',
+    cta2: "Book tree removal", href2: "#trees"
+  }
+};
+function setMode(mode, announce){
+  if (state.mode === mode){ refreshForm(); return; }
+  state.mode = mode;
+  var towBtn = $("#modeTow"), treeBtn = $("#modeTree");
+  towBtn.classList.toggle("on", mode === "tow");
+  treeBtn.classList.toggle("on", mode === "tree");
+  treeBtn.classList.toggle("tree", mode === "tree");
+  towBtn.setAttribute("aria-selected", mode === "tow" ? "true" : "false");
+  treeBtn.setAttribute("aria-selected", mode === "tree" ? "true" : "false");
+  var swap = $("#heroSwap");
+  swap.classList.add("out");
+  setTimeout(function(){
+    $("#heroSub").innerHTML = COPY[mode].sub;
+    swap.classList.remove("out");
+  }, reduced ? 0 : 200);
+  var cta2 = $("#heroCta2");
+  cta2.textContent = COPY[mode].cta2;
+  cta2.setAttribute("href", COPY[mode].href2);
+  fService.value = mode === "tree" ? "tree" : state.service;
+  $("#treeLoad").setAttribute("opacity", mode === "tree" ? "1" : "0");
+  positionTree();
+  var badge = document.getElementById("sceneBadge");
+  var cableEl = document.getElementById("cable");
+  if (mode === "tree"){
+    if (badge) badge.hidden = true;
+    if (cableEl) cableEl.setAttribute("opacity", "0");
+    var st = document.getElementById("triageStatus");
+    if (st) st.textContent = "Tree pickup mode";
+  } else if (typeof showTriageArrival === "function") {
+    showTriageArrival(true);
+  }
+  refreshForm();
+  if (announce) toast(mode === "tree" ? "Tree removal mode. Pick a date and book below." : "Towing mode. Pick a service below.");
+}
+$("#modeTow").addEventListener("click", function(){ setMode("tow", true); });
+$("#modeTree").addEventListener("click", function(){ setMode("tree", true); });
+
+/* ---------- stuck right now triage ---------- */
+var SITUATIONS = [
+  {id:"wont-start", icon:"boost", label:"Car won't start", service:"boost", serviceName:"Boost",
+   phrase:"my car won't start",
+   tip:"<b>While you wait:</b> turn off the lights and heater, leave the hazards on, and stay warm inside. Repeated cranking only drains the battery more.",
+   status:"Boost on the way"},
+  {id:"locked-out", icon:"lock", label:"Locked out", service:"lockout", serviceName:"Lockout",
+   phrase:"I'm locked out of my car",
+   tip:"<b>While you wait:</b> stay with the vehicle and keep your phone handy. Don't force a window or door, that turns a lockout into a repair bill.",
+   status:"Lockout help coming"},
+  {id:"stuck", icon:"winch", label:"In a ditch / stuck in snow", service:"winch", serviceName:"Winch out",
+   phrase:"I'm in a ditch / stuck in the snow",
+   tip:"<b>While you wait:</b> hazards on, wheels straight, and stop spinning the tires, it only digs you in deeper. Stay clear of traffic.",
+   status:"Winch out on the way", cable:true},
+  {id:"flat-tire", icon:"tire", label:"Flat tire", service:"tire", serviceName:"Tire change / air",
+   phrase:"I have a flat tire",
+   tip:"<b>While you wait:</b> if it's safe, pull well off the road and put the hazards on. If you have a spare, have it ready, and note which tire is flat.",
+   status:"Tire help coming"},
+  {id:"out-of-fuel", icon:"fuel", label:"Out of fuel", service:"fuel", serviceName:"Fuel delivery",
+   phrase:"I'm out of fuel",
+   tip:"<b>While you wait:</b> hazards on and stay with the vehicle. Note the nearest intersection so the fuel finds you fast.",
+   status:"Fuel on the way"},
+  {id:"need-tow", icon:"deck", label:"Need a tow", service:"flat-deck", serviceName:"Flat deck tow",
+   phrase:"I need a tow",
+   tip:"<b>While you wait:</b> hazards on, and have the destination ready, home, a shop, or wherever the car needs to land.",
+   status:"Flat deck rolling", cable:true}
+];
+var triage = { current:null, timer:null };
+function positionTree(){
+  /* tree rides on the deck behind the cab */
+  $("#treeLoad").setAttribute("transform", "translate(392 268) rotate(74)");
+}
+function buildTriageMessage(){
+  var where = $("#triageWhere").value.trim();
+  var vehicle = $("#triageVehicle").value.trim();
+  var lines = [];
+  if (triage.current){
+    lines.push("Hi Aces Towing, I'm stuck right now: " + triage.current.phrase + ".");
+    lines.push("I think I need: " + triage.current.serviceName + ".");
+  } else {
+    lines.push("Hi Aces Towing, I'm stuck right now and need roadside help.");
+  }
+  if (where) lines.push("Location: " + where);
+  if (vehicle) lines.push("Vehicle: " + vehicle);
+  return lines.join("\n");
+}
+function refreshTriage(){
+  var msg = buildTriageMessage();
+  $("#triagePreview").textContent = msg;
+  $("#triageTextBtn").setAttribute("href", "sms:+14319982237?&body=" + encodeURIComponent(msg));
+}
+function showTriageArrival(instant){
+  var badge = $("#sceneBadge"), cable = $("#cable");
+  if (!triage.current || state.mode !== "tow"){
+    badge.hidden = true;
+    cable.setAttribute("opacity", "0");
+    if (state.mode === "tow") $("#triageStatus").textContent = "Tap your situation";
+    return;
+  }
+  badge.textContent = triage.current.serviceName;
+  badge.hidden = false;
+  badge.classList.remove("pop");
+  void badge.offsetWidth;
+  badge.classList.add("pop");
+  cable.setAttribute("opacity", triage.current.cable ? "1" : "0");
+  $("#triageStatus").textContent = triage.current.status;
+}
+function driveIn(){
+  var truck = $("#truck"), scene = $(".scene");
+  clearTimeout(triage.timer);
+  $("#sceneBadge").hidden = true;
+  $("#cable").setAttribute("opacity", "0");
+  if (reduced){
+    truck.classList.remove("away");
+    showTriageArrival(true);
+    return;
+  }
+  truck.classList.add("away");
+  void truck.getBoundingClientRect();
+  scene.classList.add("driving");
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){ truck.classList.remove("away"); });
+  });
+  triage.timer = setTimeout(function(){
+    scene.classList.remove("driving");
+    showTriageArrival(false);
+  }, 1180);
+}
+var chipsWrap = $("#situationChips");
+SITUATIONS.forEach(function(sit){
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip";
+  b.dataset.situation = sit.id;
+  b.setAttribute("aria-pressed", "false");
+  b.innerHTML = '<span class="ic">'+ICONS[sit.icon]+'</span><span>'+sit.label+'</span>';
+  b.addEventListener("click", function(){
+    triage.current = sit;
+    $$(".chip", chipsWrap).forEach(function(c){
+      var on = c === b;
+      c.classList.toggle("sel", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $("#triageService").textContent = sit.serviceName;
+    $("#triageTip").innerHTML = sit.tip;
+    $("#triageStatus").textContent = "Truck rolling in";
+    setMode("tow", false);
+    selectService(sit.service);
+    refreshTriage();
+    driveIn();
+  });
+  chipsWrap.appendChild(b);
+});
+["triageWhere","triageVehicle"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", function(){
+    /* carry the details into the full request form below */
+    if (state.mode === "tow"){
+      if (id === "triageWhere") $("#fWhere").value = this.value;
+      if (id === "triageVehicle") $("#fDetails").value = this.value;
+      refreshForm();
+    }
+    refreshTriage();
+  });
+});
+$("#triageTextBtn").addEventListener("click", function(){
+  toast(triage.current ? "Opening your texts: " + triage.current.serviceName + " request ready." : "Opening your texts. Pick a situation first for a sharper message.");
+});
+positionTree();
+refreshTriage();
+if (!reduced){
+  /* truck rolls in once on load so the scene invites a tap */
+  var truckEl = $("#truck");
+  truckEl.classList.add("away");
+  setTimeout(function(){ if (!triage.current) driveIn(); }, 650);
+}
+
+/* ---------- snowfall ---------- */
+var canvas = $("#snow"), ctx = canvas.getContext("2d"), flakes = [], W = 0, H = 0;
+function sizeSnow(){
+  var hero = canvas.parentElement;
+  W = canvas.width = hero.offsetWidth;
+  H = canvas.height = hero.offsetHeight;
+}
+function makeFlakes(){
+  flakes = [];
+  var n = Math.min(150, Math.floor(W / 9));
+  for (var i = 0; i < n; i++){
+    flakes.push({x: Math.random()*W, y: Math.random()*H, r: .8 + Math.random()*2.4, s: .35 + Math.random()*1.1, drift: Math.random()*Math.PI*2});
+  }
+}
+function drawSnow(){
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(255,255,255,.85)";
+  flakes.forEach(function(f){
+    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); ctx.fill();
+    f.y += f.s; f.drift += .008; f.x += Math.sin(f.drift) * .45;
+    if (f.y > H + 4){ f.y = -4; f.x = Math.random()*W; }
+    if (f.x > W + 4) f.x = -4; if (f.x < -4) f.x = W + 4;
+  });
+  requestAnimationFrame(drawSnow);
+}
+sizeSnow(); makeFlakes();
+window.addEventListener("resize", function(){ sizeSnow(); makeFlakes(); });
+if (!reduced) requestAnimationFrame(drawSnow);
+else { ctx.fillStyle = "rgba(255,255,255,.7)"; flakes.forEach(function(f){ ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill(); }); }
+
+/* ---------- counters + reveal ---------- */
+function countUp(el){
+  var target = parseInt(el.dataset.count, 10);
+  if (reduced){ el.textContent = target; return; }
+  var t0 = null;
+  function step(ts){
+    if (!t0) t0 = ts;
+    var t = Math.min(1, (ts - t0) / 1100);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if (!en.isIntersecting) return;
+    en.target.classList.add("in");
+    $$("[data-count]", en.target).forEach(countUp);
+    if (en.target.dataset && en.target.dataset.count) countUp(en.target);
+    io.unobserve(en.target);
+  });
+}, {threshold: .18});
+$$(".reveal").forEach(function(el){ io.observe(el); });
+$$(".stat").forEach(function(el){ io.observe(el); });
+
+/* ---------- magnetic buttons ---------- */
+if (!reduced && window.matchMedia("(hover:hover)").matches){
+  $$(".magnetic").forEach(function(el){
+    el.addEventListener("pointermove", function(e){
+      var r = el.getBoundingClientRect();
+      var dx = (e.clientX - r.left - r.width/2) * .16;
+      var dy = (e.clientY - r.top - r.height/2) * .22;
+      el.style.transform = "translate("+dx+"px,"+dy+"px)";
+    });
+    el.addEventListener("pointerleave", function(){ el.style.transform = ""; });
+  });
+}
+
+refreshTree();
+refreshForm();
+})();
+</script>
+</body>
+</html>
