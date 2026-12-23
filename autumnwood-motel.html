@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autumnwood Motel &amp; RV Resort, Gimli</title>
+<meta name="description" content="Motel rooms and RV sites in Gimli, Manitoba. A base for winter ice fishing and group stays. Request current rates and availability direct.">
+<style>
+  :root{--ink:#22303a;--pine:#2e4a45;--copper:#b0622f;--cream:#f6f1e7;--paper:#fbf8f1;--line:#d8cfbc;--muted:#5d6b66}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.65}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",Times,serif;font-weight:400;line-height:1.12;margin:0}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--copper);margin:0 0 18px}
+  header{border-bottom:1px solid var(--line)}
+  .bar{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0}
+  .brand{font-family:Georgia,"Times New Roman",serif;font-size:22px}
+  .brand small{display:block;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  nav{display:flex;gap:30px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  nav a{text-decoration:none;color:var(--muted)} nav a:hover{color:var(--copper)}
+  .hero{display:grid;grid-template-columns:1.7fr .8fr;gap:64px;padding:84px 0 72px}
+  .hero h1{font-size:clamp(42px,6vw,72px);letter-spacing:-.01em}
+  .hero h1 em{color:var(--pine)}
+  .lede{font-size:19px;color:var(--muted);max-width:34em;margin:26px 0 34px}
+  .btn{display:inline-block;background:var(--pine);color:var(--cream);text-decoration:none;padding:15px 30px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+  .btn:hover{background:var(--copper)}
+  .btn.ghost{background:transparent;color:var(--pine);border:1px solid var(--pine);margin-left:12px}
+  .btn.ghost:hover{color:var(--copper);border-color:var(--copper)}
+  .rail{border-left:1px solid var(--line);padding-left:34px;align-self:start}
+  .rail h2{font-size:13px;font-family:inherit;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+  .rail div{padding:16px 0;border-top:1px solid var(--line)}
+  .rail div:first-of-type{border-top:none;padding-top:0}
+  .rail strong{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:21px;display:block}
+  .rail span{color:var(--muted);font-size:15px}
+  section{padding:72px 0}
+  .stay{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stay h2,.steps h2{font-size:clamp(30px,4vw,44px);max-width:16em}
+  .intro{color:var(--muted);max-width:38em;margin:18px 0 48px}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--pine)}
+  .col{padding:30px 30px 6px 0}
+  .col+.col{border-left:1px solid var(--line);padding-left:30px}
+  .num{font-family:Georgia,"Times New Roman",serif;font-size:15px;color:var(--copper);letter-spacing:.2em}
+  .col h3{font-size:27px;margin:14px 0 12px}
+  .col p{color:var(--muted);margin:0 0 14px}
+  .col a{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--pine);text-decoration:none;border-bottom:1px solid var(--copper);padding-bottom:3px}
+  .steps ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+  .steps li{border-top:1px solid var(--line);padding-top:22px;color:var(--muted)}
+  .steps li strong{display:block;color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:22px;margin-bottom:8px}
+  .book{background:var(--pine);color:var(--cream)}
+  .book .eyebrow{color:#d99a63}
+  .book h2{font-size:clamp(30px,4vw,44px)}
+  .book .intro{color:#c9d4cd}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;max-width:820px}
+  label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#c9d4cd;display:block;margin-bottom:8px}
+  input,select,textarea{width:100%;padding:13px 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid transparent;border-radius:0}
+  input:focus,select:focus,textarea:focus{outline:2px solid #d99a63;outline-offset:1px}
+  .full{grid-column:1/-1}
+  button{grid-column:1/-1;justify-self:start;background:var(--copper);color:#fff;border:none;cursor:pointer;padding:16px 34px;font:inherit;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+  button:hover{background:#c5723a}
+  .done{max-width:640px;border:1px solid #557068;padding:34px}
+  .done h3{font-size:28px;margin-bottom:10px}
+  .done p{color:#c9d4cd;margin:0}
+  .note{font-size:14px;color:#a9bab1;max-width:44em;margin:36px 0 0}
+  footer{padding:44px 0 54px;font-size:15px;color:var(--muted)}
+  .foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px}
+  footer strong{color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:19px}
+  footer a{color:var(--pine)}
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;gap:44px;padding:56px 0 52px}
+    .rail{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:30px}
+    .cols,.steps ol{grid-template-columns:1fr}
+    .col{padding:26px 0 6px}
+    .col+.col{border-left:none;border-top:1px solid var(--line);padding-left:0}
+    .steps ol{gap:26px} form{grid-template-columns:1fr} nav{display:none}
+    .btn.ghost{margin-left:0;margin-top:12px} section{padding:52px 0}
+  }
+</style>
+
+<style id="falcon-smooth">
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+a,button,.btn,input,select,textarea{transition:all .35s cubic-bezier(.22,1,.36,1)}
+.btn:hover,button:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.btn:active,button:active{transform:translateY(0)}
+nav a{position:relative}
+nav a:after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+nav a:hover:after{transform:scaleX(1);transform-origin:left}
+.hero h1,.hero .lead,.hero .eyebrow,.hero .btn,.hero aside{animation:falconRise 1s cubic-bezier(.22,1,.36,1) both}
+.hero .lead{animation-delay:.12s}.hero .btn{animation-delay:.24s}.hero aside{animation-delay:.3s}
+@keyframes falconRise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.falcon-reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.falcon-reveal.falcon-in{opacity:1;transform:none}
+.row,.step,form{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1)}
+.row:hover,.step:hover{transform:translateY(-4px)}
+form:focus-within{box-shadow:0 24px 60px rgba(0,0,0,.14)}
+input:focus,select:focus,textarea:focus{transform:translateY(-1px)}
+::selection{background:#f5c518;color:#111}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.falcon-reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand">Autumnwood<small>Motel &amp; RV Resort · Gimli</small></div>
+  <nav><a href="#stay">Stay</a><a href="#how">How it works</a><a href="#book">Request dates</a><a href="tel:+12046428835">204-642-8835</a></nav>
+</div></header>
+
+<main class="wrap"><div class="hero">
+  <div>
+    <p class="eyebrow">Gimli, Manitoba</p>
+    <h1>A warm room after a cold day <em>on the ice.</em></h1>
+    <p class="lede">Autumnwood is a Gimli base for winter ice fishing, group trips and RV stays. Tell us your dates and what you are coming for, and we will reply with current rates and availability, direct, with no booking codes to chase down.</p>
+    <a class="btn" href="#book">Request availability</a>
+    <a class="btn ghost" href="tel:+12046428835">Call 204-642-8835</a>
+  </div>
+  <aside class="rail">
+    <h2>What brings people here</h2>
+    <div><strong>Winter ice fishing</strong><span>Groups come to Gimli for the ice season and need rooms that work around early starts.</span></div>
+    <div><strong>Group stays</strong><span>Coming with a crew? Send one request for the whole group instead of booking room by room.</span></div>
+    <div><strong>RV sites</strong><span>Travelling with your own rig? Ask about site availability for your dates.</span></div>
+  </aside>
+</div></main>
+
+<section class="stay" id="stay"><div class="wrap">
+  <p class="eyebrow">Ways to stay</p>
+  <h2>Three ways to stay, one simple request.</h2>
+  <p class="intro">Rates change with the season and the size of your group, so we quote them directly for your dates rather than posting a number that may already be out of date.</p>
+  <div class="cols">
+    <div class="col"><span class="num">01</span><h3>Motel rooms</h3>
+      <p>A straightforward place to sleep in Gimli, close to the reason you came. Tell us how many rooms and how many guests, and we will confirm what is open for your dates.</p>
+      <a href="#book">Ask about rooms</a></div>
+    <div class="col"><span class="num">02</span><h3>RV sites</h3>
+      <p>Bringing your RV to Gimli? Send your arrival and departure dates and we will reply with site availability and the current rate for your stay.</p>
+      <a href="#book">Ask about a site</a></div>
+    <div class="col"><span class="num">03</span><h3>Groups &amp; ice fishing</h3>
+      <p>Ice-fishing weekends and group trips fill the calendar first. One message with your dates and group size is enough to start, and we will sort out the rooms from there.</p>
+      <a href="#book">Plan a group stay</a></div>
+  </div>
+</div></section>
+
+<section class="steps" id="how"><div class="wrap">
+  <p class="eyebrow">Booking direct</p>
+  <h2>No codes, no phone tag. Just three steps.</h2>
+  <ol>
+    <li><strong>Send your dates</strong>Use the form below with your arrival, departure and group size. Mention ice fishing or a group booking if that is the trip.</li>
+    <li><strong>Get a direct reply</strong>We confirm availability and the current rate for exactly what you asked for, with nothing added by a booking site.</li>
+    <li><strong>Confirm and come</strong>Reply to hold your rooms or site, then show up in Gimli. Questions before then, call <a href="tel:+12046428835">204-642-8835</a>.</li>
+  </ol>
+</div></section>
+
+<section class="book" id="book"><div class="wrap">
+  <p class="eyebrow">Request availability</p>
+  <h2>Tell us when you are coming.</h2>
+  <p class="intro">We reply with current rates and availability for your dates. Prefer to talk it through? Call <a href="tel:+12046428835" style="color:#fff">204-642-8835</a> or email <a href="mailto:awmotel@gmail.com" style="color:#fff">awmotel@gmail.com</a>.</p>
+  <form onsubmit="event.preventDefault();this.outerHTML='&lt;div class=&quot;done&quot;&gt;&lt;h3&gt;Thank you, your request is ready.&lt;/h3&gt;&lt;p&gt;This is a demo form, so nothing was sent. On the live site this request goes straight to awmotel@gmail.com and Autumnwood replies with rates and availability.&lt;/p&gt;&lt;/div&gt;'">
+    <div><label for="a-type">I am asking about</label>
+      <select id="a-type" name="type"><option>Motel room</option><option>RV site</option><option>Group or ice-fishing stay</option></select></div>
+    <div><label for="a-guests">Guests</label>
+      <select id="a-guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
+    <div><label for="a-in">Check-in</label><input id="a-in" name="checkin" type="date" required></div>
+    <div><label for="a-out">Check-out</label><input id="a-out" name="checkout" type="date" required></div>
+    <div><label for="a-name">Name</label><input id="a-name" name="name" type="text" autocomplete="name" required></div>
+    <div><label for="a-contact">Email or phone</label><input id="a-contact" name="contact" type="text" autocomplete="email" required></div>
+    <div class="full"><label for="a-msg">Anything we should know</label><textarea id="a-msg" name="message" rows="4"></textarea></div>
+    <button type="submit">Send availability request</button>
+  </form>
+  <p class="note">Demo concept. The final site would use the owner&rsquo;s real photos, rates and policies, confirmed by Autumnwood before anything goes live.</p>
+</div></section>
+
+<footer><div class="wrap foot">
+  <div><strong>Autumnwood Motel &amp; RV Resort</strong><br>Gimli, Manitoba<br>
+    <a href="tel:+12046428835">204-642-8835</a> · <a href="mailto:awmotel@gmail.com">awmotel@gmail.com</a></div>
+  <div>Demo concept by falcon builds<br>Websites for Manitoba businesses · <a href="tel:+12042955661">204-295-5661</a></div>
+</div></footer>
+
+<script id="falcon-smooth-js">
+(function(){
+  var els=document.querySelectorAll('section, .row, .step, form, footer');
+  if(!('IntersectionObserver' in window)){return;}
+  els.forEach(function(el,i){el.classList.add('falcon-reveal');el.style.transitionDelay=((i%3)*90)+'ms';});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('falcon-in');io.unobserve(e.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el);});
+  setTimeout(function(){els.forEach(function(el){el.classList.add('falcon-in');});},3500);
+})();
+</script>
+</body>
+</html>

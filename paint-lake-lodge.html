@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint Lake Lodge — Cabins &amp; Marina, Paint Lake, Manitoba</title>
+<meta name="description" content="Cabins and marina at Paint Lake, near Thompson, Manitoba. Request cabin availability, marina information, or a place on the dock waitlist.">
+<style>
+  :root{
+    --ink:#16303a;        /* deep lake slate */
+    --lake:#1d4a57;
+    --sand:#f2ead9;
+    --paper:#faf6ec;
+    --copper:#b0703c;
+    --line:#d8cdb4;
+    --muted:#5d6d72;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.serif{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:400}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 6vw}
+  .eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--copper);margin:0 0 18px}
+  /* header */
+  header{border-bottom:1px solid var(--line)}
+  .bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+  .wordmark{font-family:Georgia,serif;font-size:24px;letter-spacing:.04em;text-decoration:none}
+  .wordmark em{color:var(--copper)}
+  nav{display:flex;gap:28px;flex-wrap:wrap;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+  nav a{text-decoration:none;color:var(--muted)}
+  nav a:hover{color:var(--ink)}
+  nav a.call{color:var(--ink);border-bottom:1px solid var(--copper);padding-bottom:2px}
+  /* hero: editorial split, horizon rules instead of a photo */
+  .hero{padding:84px 0 0}
+  .hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:end}
+  .hero h1{font-size:clamp(44px,7vw,84px);line-height:1.02;margin:0;letter-spacing:-.01em}
+  .hero h1 em{color:var(--lake)}
+  .hero .lede{font-size:19px;color:var(--muted);max-width:34em;margin:28px 0 0}
+  .hero-side{border-left:1px solid var(--line);padding-left:28px}
+  .hero-side p{margin:0 0 14px;font-size:15px;color:var(--muted)}
+  .hero-side strong{color:var(--ink);font-weight:600}
+  .btn{display:inline-block;margin-top:34px;background:var(--ink);color:var(--sand);
+    text-decoration:none;padding:15px 30px;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+  .btn:hover{background:var(--lake)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);margin-left:12px}
+  .btn.ghost:hover{background:var(--sand)}
+  /* horizon: flat colour bands, no image needed */
+  .horizon{margin-top:72px}
+  .horizon .sky{height:10px;background:var(--sand);border-top:1px solid var(--line)}
+  .horizon .shore{height:26px;background:var(--copper)}
+  .horizon .water{height:64px;background:var(--lake)}
+  .horizon .deep{height:120px;background:var(--ink);color:var(--sand);
+    display:flex;align-items:center}
+  .horizon .deep .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;width:100%}
+  .horizon .deep span{font-size:13px;letter-spacing:.24em;text-transform:uppercase}
+  .horizon .deep .serif{font-size:22px;letter-spacing:.02em;text-transform:none;font-style:italic}
+  /* sections */
+  section{padding:88px 0}
+  section + section{border-top:1px solid var(--line)}
+  h2{font-size:clamp(32px,4.4vw,50px);line-height:1.12;margin:0 0 20px;max-width:16em}
+  .section-lede{color:var(--muted);max-width:40em;margin:0 0 48px;font-size:18px}
+  /* cabins / marina: numbered rows, not cards */
+  .rows{border-top:1px solid var(--ink)}
+  .row{display:grid;grid-template-columns:72px 1fr 1.4fr auto;gap:28px;align-items:baseline;
+    padding:34px 0;border-bottom:1px solid var(--line)}
+  .row .no{font-family:Georgia,serif;font-style:italic;color:var(--copper);font-size:20px}
+  .row h3{font-size:28px;margin:0}
+  .row p{margin:0;color:var(--muted);max-width:36em}
+  .row a{font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
+    border-bottom:1px solid var(--copper);padding-bottom:3px;white-space:nowrap}
+  /* dock waitlist band */
+  .waitlist{background:var(--sand);border-top:none}
+  .waitlist-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .waitlist h2{margin-bottom:16px}
+  .waitlist p{color:#4c5a5e;max-width:34em}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:step}
+  .steps li{counter-increment:step;padding:20px 0 20px 56px;position:relative;border-bottom:1px solid var(--line)}
+  .steps li:first-child{border-top:1px solid var(--ink)}
+  .steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:20px;
+    font-family:Georgia,serif;font-style:italic;color:var(--copper)}
+  .steps strong{display:block;font-weight:600;margin-bottom:2px}
+  .steps span{color:var(--muted);font-size:15px}
+  /* form */
+  .form-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:start}
+  form{border-top:2px solid var(--ink);padding-top:8px}
+  .field{margin:22px 0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  label{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  input,select,textarea{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);
+    padding:10px 2px;font:inherit;color:var(--ink);border-radius:0}
+  input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--copper)}
+  button{background:var(--copper);color:#fff;border:none;cursor:pointer;
+    padding:16px 34px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin-top:10px}
+  button:hover{background:var(--ink)}
+  .sent h3{font-size:30px;margin:24px 0 10px}
+  .sent p{color:var(--muted)}
+  .contact-lines{font-size:16px}
+  .contact-lines p{margin:0 0 18px}
+  .contact-lines .k{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--copper);display:block;margin-bottom:4px}
+  .note{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:56px;max-width:52em}
+  footer{background:var(--ink);color:var(--sand);padding:56px 0 44px}
+  .foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+  footer .serif{font-size:26px}
+  footer p{margin:6px 0;color:#b9c6c9;font-size:15px}
+  footer a{text-decoration:none;border-bottom:1px solid #47616b}
+  .credit{border-top:1px solid #2c4854;margin-top:40px;padding-top:22px;
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#93a7ac}
+  @media (max-width:820px){
+    .hero-grid,.waitlist-grid,.form-grid{grid-template-columns:1fr;gap:36px}
+    .hero-side{border-left:none;border-top:1px solid var(--line);padding:24px 0 0}
+    .row{grid-template-columns:44px 1fr;gap:8px 16px}
+    .row p,.row a{grid-column:2}
+    .two{grid-template-columns:1fr}
+    .btn.ghost{margin-left:0}
+    section{padding:60px 0}
+  }
+</style>
+
+<style id="falcon-smooth">
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+a,button,.btn,input,select,textarea{transition:all .35s cubic-bezier(.22,1,.36,1)}
+.btn:hover,button:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.btn:active,button:active{transform:translateY(0)}
+nav a{position:relative}
+nav a:after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+nav a:hover:after{transform:scaleX(1);transform-origin:left}
+.hero h1,.hero .lead,.hero .eyebrow,.hero .btn,.hero aside{animation:falconRise 1s cubic-bezier(.22,1,.36,1) both}
+.hero .lead{animation-delay:.12s}.hero .btn{animation-delay:.24s}.hero aside{animation-delay:.3s}
+@keyframes falconRise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.falcon-reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.falcon-reveal.falcon-in{opacity:1;transform:none}
+.row,.step,form{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1)}
+.row:hover,.step:hover{transform:translateY(-4px)}
+form:focus-within{box-shadow:0 24px 60px rgba(0,0,0,.14)}
+input:focus,select:focus,textarea:focus{transform:translateY(-1px)}
+::selection{background:#f5c518;color:#111}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.falcon-reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="wordmark" href="#">Paint Lake <em>Lodge</em></a>
+    <nav>
+      <a href="#cabins">Cabins</a>
+      <a href="#marina">Marina</a>
+      <a href="#waitlist">Dock waitlist</a>
+      <a class="call" href="tel:+12046779303">204-677-9303</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Paint Lake · Near Thompson, Manitoba</p>
+    <div class="hero-grid">
+      <div>
+        <h1>A cabin, a dock,<br>and the whole<br><em>lake to yourself.</em></h1>
+        <p class="lede">Paint Lake Lodge is where a trip north slows down: a cabin to come back to, a marina to launch from, and water that does not ask anything of you.</p>
+        <a class="btn" href="#request">Request availability</a>
+        <a class="btn ghost" href="#waitlist">Join the dock waitlist</a>
+      </div>
+      <div class="hero-side">
+        <p><strong>Planning a stay?</strong><br>Send your dates and party size, and we will reply with current cabin availability and rates.</p>
+        <p><strong>Bringing a boat?</strong><br>Ask about the marina, or put your name on the dock waitlist below.</p>
+        <p><strong>Prefer to talk?</strong><br><a href="tel:+12046779303">204-677-9303</a> · <a href="mailto:info@paintlake.ca">info@paintlake.ca</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="horizon" aria-hidden="true">
+    <div class="sky"></div><div class="shore"></div><div class="water"></div>
+    <div class="deep"><div class="wrap">
+      <span>Cabins</span><span class="serif">Paint Lake, Manitoba</span><span>Marina &amp; dock</span>
+    </div></div>
+  </div>
+</div>
+
+<section id="cabins">
+  <div class="wrap">
+    <p class="eyebrow">Stay</p>
+    <h2>Cabins first. Everything else can wait until morning.</h2>
+    <p class="section-lede">Tell us when you are coming and how many of you there are. We will confirm what is open, what it costs for your dates, and anything you should know before the drive in.</p>
+    <div class="rows">
+      <div class="row">
+        <span class="no">i.</span>
+        <h3>Cabin stays</h3>
+        <p>Request current rates and availability for your dates. If your first choice is full, we will tell you what else is open rather than leave you guessing.</p>
+        <a href="#request">Check dates</a>
+      </div>
+      <div class="row" id="marina">
+        <span class="no">ii.</span>
+        <h3>The marina</h3>
+        <p>Coming with a boat, or hoping to spend your days on the water? Ask us what the marina can offer for the dates you have in mind.</p>
+        <a href="#request">Ask the marina</a>
+      </div>
+      <div class="row">
+        <span class="no">iii.</span>
+        <h3>Longer stays</h3>
+        <p>Staying a while, or coming back more than once in a season? Mention it in your request and we will talk through the options directly.</p>
+        <a href="#request">Start a request</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="waitlist" id="waitlist">
+  <div class="wrap waitlist-grid">
+    <div>
+      <p class="eyebrow">Dock waitlist</p>
+      <h2>Want a dock spot of your own?</h2>
+      <p>Dock space at Paint Lake is spoken for quickly, so the waitlist is where it starts. Add your name once, and when a spot opens we work down the list in order.</p>
+      <p>Already on the list and wondering where you stand? Call <a href="tel:+12046779303">204-677-9303</a> and ask.</p>
+    </div>
+    <ol class="steps">
+      <li><strong>Send the request</strong><span>Use the form below and choose “Dock waitlist” so it lands in the right pile.</span></li>
+      <li><strong>Tell us about your boat</strong><span>Length and anything else that matters for fitting you in.</span></li>
+      <li><strong>We confirm your place</strong><span>You will hear back that you are on the list, and again when a spot opens.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="request">
+  <div class="wrap form-grid">
+    <div>
+      <p class="eyebrow">Request availability</p>
+      <h2>Send the dates. We will do the rest.</h2>
+      <div class="contact-lines">
+        <p><span class="k">Phone</span><a href="tel:+12046779303">204-677-9303</a></p>
+        <p><span class="k">Email</span><a href="mailto:info@paintlake.ca">info@paintlake.ca</a></p>
+        <p><span class="k">Where</span>Paint Lake, near Thompson, Manitoba</p>
+      </div>
+    </div>
+    <form id="request-form">
+      <div class="field">
+        <label for="interest">I am asking about</label>
+        <select id="interest" name="interest">
+          <option>A cabin stay</option>
+          <option>The marina</option>
+          <option>The dock waitlist</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="two">
+        <div class="field"><label for="checkin">Arrival</label><input id="checkin" type="date" name="checkin"></div>
+        <div class="field"><label for="checkout">Departure</label><input id="checkout" type="date" name="checkout"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="guests">Guests</label>
+          <select id="guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+      </div>
+      <div class="field"><label for="contact">Email or phone</label><input id="contact" name="contact" required autocomplete="email"></div>
+      <div class="field"><label for="message">Anything we should know</label>
+        <textarea id="message" name="message" rows="4" placeholder="Boat length for the waitlist, flexibility on dates, questions about the stay"></textarea></div>
+      <button type="submit">Send request</button>
+    </form>
+  </div>
+  <div class="wrap">
+    <p class="note">This page is a demo concept. The final site would use the lodge’s own photos, current rates, and policies, confirmed by the owner.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="serif">Paint Lake Lodge</div>
+        <p>Paint Lake, near Thompson, Manitoba</p>
+      </div>
+      <div>
+        <p><a href="tel:+12046779303">204-677-9303</a></p>
+        <p><a href="mailto:info@paintlake.ca">info@paintlake.ca</a></p>
+      </div>
+    </div>
+    <div class="credit">
+      <span>Demo concept by falcon builds</span>
+      <span><a href="tel:+12042955661">204-295-5661</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('request-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    this.innerHTML = '<div class="sent"><h3>Thank you — request noted.</h3>' +
+      '<p>This is a demo form, so nothing was sent. On the live site your request would go ' +
+      'straight to info@paintlake.ca, and the lodge would reply with current availability and rates. ' +
+      'To reach Paint Lake Lodge today, call 204-677-9303.</p></div>';
+  });
+</script>
+
+<script id="falcon-smooth-js">
+(function(){
+  var els=document.querySelectorAll('section, .row, .step, form, footer');
+  if(!('IntersectionObserver' in window)){return;}
+  els.forEach(function(el,i){el.classList.add('falcon-reveal');el.style.transitionDelay=((i%3)*90)+'ms';});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('falcon-in');io.unobserve(e.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el);});
+  setTimeout(function(){els.forEach(function(el){el.classList.add('falcon-in');});},3500);
+})();
+</script>
+</body>
+</html>

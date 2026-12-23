@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crescent Beach Cottages &amp; Motel — West Hawk Lake, Manitoba</title>
+<meta name="description" content="Cottages and motel rooms at West Hawk Lake, with a store, garage and the Pit Stop on site. Request availability at Crescent Beach Cottages & Motel.">
+<style>
+  :root{
+    --navy:#173a5e;
+    --navy-deep:#10293f;
+    --cream:#fbf4e4;
+    --paper:#fffdf7;
+    --red:#c2452d;        /* roadside-sign red */
+    --sand:#efe3c8;
+    --line:#e2d5b8;
+    --muted:#5f6a72;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--navy-deep);
+    font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.serif{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:400}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 6vw}
+  .eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--red);margin:0 0 18px}
+  /* sign-board header */
+  header{background:var(--navy);color:var(--cream)}
+  .bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+    padding-top:20px;padding-bottom:20px}
+  .wordmark{font-family:Georgia,serif;font-size:23px;letter-spacing:.03em;text-decoration:none}
+  .wordmark em{color:#e8b04b}
+  nav{display:flex;gap:26px;flex-wrap:wrap;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+  nav a{text-decoration:none;color:#c3d2de}
+  nav a:hover{color:var(--cream)}
+  nav a.call{color:var(--cream);border-bottom:2px solid var(--red);padding-bottom:2px}
+  .sign-strip{background:var(--red);color:var(--cream);text-align:center;
+    font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;padding:9px 16px}
+  /* hero: split with a CSS sun over water */
+  .hero{background:var(--cream);border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center;padding:84px 0 76px}
+  .hero h1{font-size:clamp(44px,6.6vw,78px);line-height:1.03;margin:0}
+  .hero h1 em{color:var(--red)}
+  .hero .lede{color:var(--muted);font-size:19px;max-width:33em;margin:26px 0 0}
+  .btn{display:inline-block;margin-top:34px;background:var(--red);color:#fff;text-decoration:none;
+    padding:15px 32px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+  .btn:hover{background:var(--navy)}
+  .btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy);margin-left:12px;font-weight:400}
+  .btn.ghost:hover{background:var(--sand)}
+  .scene{border:1px solid var(--line);background:var(--paper);padding:34px 34px 28px}
+  .scene .sun{width:74px;height:74px;border-radius:50%;background:#e8b04b;margin:6px auto 0}
+  .scene .waves{margin-top:26px}
+  .scene .waves i{display:block;height:2px;background:var(--navy);margin:12px auto;opacity:.85}
+  .scene .waves i:nth-child(1){width:46%}
+  .scene .waves i:nth-child(2){width:68%}
+  .scene .waves i:nth-child(3){width:88%}
+  .scene .waves i:nth-child(4){width:100%}
+  .scene figcaption{text-align:center;margin-top:24px;font-family:Georgia,serif;font-style:italic;
+    color:var(--muted);font-size:16px}
+  section{padding:88px 0}
+  h2{font-size:clamp(32px,4.4vw,50px);line-height:1.12;margin:0 0 20px}
+  .section-lede{color:var(--muted);max-width:40em;font-size:18px;margin:0}
+  /* cottages vs motel: two facing panels */
+  .choice{display:grid;grid-template-columns:1fr 1fr;margin-top:54px;border:1px solid var(--navy)}
+  .choice article{padding:44px 42px}
+  .choice article:first-child{background:var(--navy);color:var(--cream)}
+  .choice article:last-child{background:var(--paper)}
+  .choice .tag{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8b04b;margin:0 0 16px}
+  .choice article:last-child .tag{color:var(--red)}
+  .choice h3{font-size:34px;margin:0 0 14px}
+  .choice p{margin:0 0 22px;color:#c3d2de}
+  .choice article:last-child p{color:var(--muted)}
+  .choice a{font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
+    border-bottom:2px solid var(--red);padding-bottom:3px}
+  .choice article:first-child a{border-bottom-color:#e8b04b}
+  /* on-site row: store / garage / Pit Stop */
+  .onsite{background:var(--sand)}
+  .onsite-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:50px;border-top:2px solid var(--navy)}
+  .onsite article{padding:34px 30px 6px 0}
+  .onsite article + article{border-left:1px solid #d5c49c;padding-left:30px}
+  .onsite .no{font-family:Georgia,serif;font-style:italic;color:var(--red);font-size:19px}
+  .onsite h3{font-size:27px;margin:10px 0 10px}
+  .onsite p{color:#5a5a4e;margin:0;font-size:16px}
+  /* form */
+  .form-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:start}
+  form{border-top:2px solid var(--navy);padding-top:8px}
+  .field{margin:22px 0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  label{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  input,select,textarea{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);
+    padding:10px 2px;font:inherit;color:var(--navy-deep);border-radius:0}
+  input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--red)}
+  button{background:var(--navy);color:var(--cream);border:none;cursor:pointer;
+    padding:16px 34px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin-top:10px}
+  button:hover{background:var(--red)}
+  .sent h3{font-size:30px;margin:24px 0 10px}
+  .sent p{color:var(--muted)}
+  .contact-lines p{margin:0 0 18px}
+  .contact-lines .k{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:4px}
+  .note{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:56px;max-width:52em}
+  footer{background:var(--navy-deep);color:var(--cream);padding:56px 0 44px}
+  .foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+  footer .serif{font-size:26px}
+  footer p{margin:6px 0;color:#a9bccb;font-size:15px}
+  footer a{text-decoration:none;border-bottom:1px solid #33506c}
+  .credit{border-top:1px solid #24425e;margin-top:40px;padding-top:22px;
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8ba3b8}
+  @media (max-width:860px){
+    .hero-grid,.form-grid{grid-template-columns:1fr;gap:40px}
+    .choice{grid-template-columns:1fr}
+    .onsite-grid{grid-template-columns:1fr}
+    .onsite article{padding-right:0}
+    .onsite article + article{border-left:none;border-top:1px solid #d5c49c;padding-left:0}
+    .two{grid-template-columns:1fr}
+    .btn.ghost{margin-left:0}
+    section{padding:62px 0}
+    .hero-grid{padding:62px 0 56px}
+  }
+</style>
+
+<style id="falcon-smooth">
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+a,button,.btn,input,select,textarea{transition:all .35s cubic-bezier(.22,1,.36,1)}
+.btn:hover,button:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.btn:active,button:active{transform:translateY(0)}
+nav a{position:relative}
+nav a:after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+nav a:hover:after{transform:scaleX(1);transform-origin:left}
+.hero h1,.hero .lead,.hero .eyebrow,.hero .btn,.hero aside{animation:falconRise 1s cubic-bezier(.22,1,.36,1) both}
+.hero .lead{animation-delay:.12s}.hero .btn{animation-delay:.24s}.hero aside{animation-delay:.3s}
+@keyframes falconRise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.falcon-reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.falcon-reveal.falcon-in{opacity:1;transform:none}
+.row,.step,form{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1)}
+.row:hover,.step:hover{transform:translateY(-4px)}
+form:focus-within{box-shadow:0 24px 60px rgba(0,0,0,.14)}
+input:focus,select:focus,textarea:focus{transform:translateY(-1px)}
+::selection{background:#f5c518;color:#111}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.falcon-reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="wordmark" href="#">Crescent Beach <em>Cottages &amp; Motel</em></a>
+    <nav>
+      <a href="#stay">Stay</a>
+      <a href="#onsite">On site</a>
+      <a href="#request">Availability</a>
+      <a class="call" href="tel:+12043492214">204-349-2214</a>
+    </nav>
+  </div>
+  <div class="sign-strip">West Hawk Lake · Cottages · Motel · Store · Garage · Pit Stop</div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">West Hawk Lake, Manitoba</p>
+      <h1>Come for the lake.<br><em>Stay for the ease of it.</em></h1>
+      <p class="lede">Cottages and motel rooms at West Hawk Lake, with the store, the garage and the Pit Stop right here on site. One stop, and the weekend can start.</p>
+      <a class="btn" href="#request">Request availability</a>
+      <a class="btn ghost" href="#stay">Cottage or motel?</a>
+    </div>
+    <figure class="scene" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="waves"><i></i><i></i><i></i><i></i></div>
+      <figcaption>West Hawk Lake, at the end of the day</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="stay">
+  <div class="wrap">
+    <p class="eyebrow">Where you will sleep</p>
+    <h2>Two ways to stay,<br>one lake outside.</h2>
+    <p class="section-lede">Settling in with the family, or just passing through the Whiteshell for a night or two? Tell us your dates and we will reply with what is open and current rates for each.</p>
+    <div class="choice">
+      <article>
+        <p class="tag">Settle in</p>
+        <h3>The cottages</h3>
+        <p>For stays measured in days, not hours. Ask about cottage availability for your dates, and tell us how many are coming so we can point you at the right fit.</p>
+        <a href="#request">Ask about cottages</a>
+      </article>
+      <article>
+        <p class="tag">Passing through</p>
+        <h3>The motel</h3>
+        <p>For a night on the road or a short lake break without the full cottage routine. Send your dates and we will confirm a room and the current rate.</p>
+        <a href="#request">Ask about motel rooms</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="onsite" id="onsite">
+  <div class="wrap">
+    <p class="eyebrow">Right here on site</p>
+    <h2>Everything else,<br>without another drive.</h2>
+    <p class="section-lede">A lake stay falls apart over small errands. Here, the small things are already looked after.</p>
+    <div class="onsite-grid">
+      <article>
+        <span class="no">No. 1</span>
+        <h3>The store</h3>
+        <p>Forgot something, ran out of something, or just need supplies for the cottage? The store is on site, not a drive away.</p>
+      </article>
+      <article>
+        <span class="no">No. 2</span>
+        <h3>The garage</h3>
+        <p>Vehicle trouble has a way of finding road trips. Having a garage on site takes one worry off the drive out and back.</p>
+      </article>
+      <article>
+        <span class="no">No. 3</span>
+        <h3>The Pit Stop</h3>
+        <p>Our own stop on the property. Ask us what is on when you book, and we will fill you in before you arrive.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="request">
+  <div class="wrap form-grid">
+    <div>
+      <p class="eyebrow">Request availability</p>
+      <h2>No phone tag.<br>Send the dates.</h2>
+      <p class="section-lede" style="margin-bottom:34px">We will reply with cottage and motel availability and current rates for your stay.</p>
+      <div class="contact-lines">
+        <p><span class="k">Phone</span><a href="tel:+12043492214">204-349-2214</a></p>
+        <p><span class="k">Email</span><a href="mailto:info@crescentbeachcottages.ca">info@crescentbeachcottages.ca</a></p>
+        <p><span class="k">Where</span>West Hawk Lake, Manitoba</p>
+      </div>
+    </div>
+    <form id="request-form">
+      <div class="field">
+        <label for="stay-type">I am interested in</label>
+        <select id="stay-type" name="stay-type">
+          <option>A cottage</option>
+          <option>A motel room</option>
+          <option>Either — show me both</option>
+        </select>
+      </div>
+      <div class="two">
+        <div class="field"><label for="checkin">Arrival</label><input id="checkin" type="date" name="checkin"></div>
+        <div class="field"><label for="checkout">Departure</label><input id="checkout" type="date" name="checkout"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="guests">Guests</label>
+          <select id="guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+      </div>
+      <div class="field"><label for="contact">Email or phone</label><input id="contact" name="contact" required autocomplete="email"></div>
+      <div class="field"><label for="message">Anything we should know</label>
+        <textarea id="message" name="message" rows="4" placeholder="Arrival time, flexibility on dates, questions about the store, garage or Pit Stop"></textarea></div>
+      <button type="submit">Send availability request</button>
+    </form>
+  </div>
+  <div class="wrap">
+    <p class="note">This page is a demo concept. The final site would use the property’s own photos, current rates, and policies, confirmed by the owner.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="serif">Crescent Beach Cottages &amp; Motel</div>
+        <p>West Hawk Lake, Manitoba</p>
+      </div>
+      <div>
+        <p><a href="tel:+12043492214">204-349-2214</a></p>
+        <p><a href="mailto:info@crescentbeachcottages.ca">info@crescentbeachcottages.ca</a></p>
+      </div>
+    </div>
+    <div class="credit">
+      <span>Demo concept by falcon builds</span>
+      <span><a href="tel:+12042955661">204-295-5661</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('request-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    this.innerHTML = '<div class="sent"><h3>Thank you — request noted.</h3>' +
+      '<p>This is a demo form, so nothing was sent. On the live site your request would go ' +
+      'straight to info@crescentbeachcottages.ca, and Crescent Beach would reply with cottage ' +
+      'and motel availability and current rates. To reach them today, call 204-349-2214.</p></div>';
+  });
+</script>
+
+<script id="falcon-smooth-js">
+(function(){
+  var els=document.querySelectorAll('section, .row, .step, form, footer');
+  if(!('IntersectionObserver' in window)){return;}
+  els.forEach(function(el,i){el.classList.add('falcon-reveal');el.style.transitionDelay=((i%3)*90)+'ms';});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('falcon-in');io.unobserve(e.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el);});
+  setTimeout(function(){els.forEach(function(el){el.classList.add('falcon-in');});},3500);
+})();
+</script>
+</body>
+</html>
