@@ -116,6 +116,52 @@ h2{font-size:clamp(2.5rem,6vw,4.3rem);font-weight:700;margin:14px 0 16px}
 .svc .go{font-weight:700;color:var(--lime);display:inline-flex;gap:8px;align-items:center}
 .svc .tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:rgba(155,225,93,.16);color:var(--lime);padding:4px 10px;border-radius:999px}
 .svc.hide{display:none}
+/* pricing */
+#rates{background:linear-gradient(180deg,var(--ice),var(--paper));padding-top:84px}
+.rate-head{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
+.rate-tabs{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 14px 34px -20px rgba(10,30,43,.4)}
+.rate-tabs button{border:0;background:transparent;font:inherit;font-weight:700;color:var(--mut);padding:12px 26px;border-radius:999px;cursor:pointer;min-height:48px;transition:background .3s,color .3s}
+.rate-tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.rate-panel{display:none}
+.rate-panel.on{display:block;animation:fadeUp .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px;align-items:stretch}
+@media(max-width:880px){.price-grid{grid-template-columns:1fr;max-width:480px}}
+.price-card{position:relative;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:22px;padding:34px 30px 30px;cursor:pointer;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
+.price-card:hover{transform:translateY(-6px);border-color:var(--green);box-shadow:var(--shadow)}
+.price-card.selected{border-color:var(--green);box-shadow:0 0 0 4px rgba(77,179,61,.18),var(--shadow)}
+.price-card.pop{background:var(--ink);color:#fff;border-color:var(--ink)}
+.price-card.pop:hover,.price-card.pop.selected{border-color:var(--lime)}
+.pop-tag{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:7px 16px;border-radius:999px;white-space:nowrap}
+.price-card .size{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:1.65rem;font-weight:600;text-transform:uppercase;line-height:1}
+.price-card .range{color:var(--mut);font-weight:600;margin-top:6px}
+.price-card.pop .range{color:#b9cfdd}
+.price{margin:22px 0 4px;display:flex;align-items:baseline;gap:8px}
+.price .from{font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.price-card.pop .from{color:#b9cfdd}
+.price b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:4.4rem;font-weight:700;line-height:.9}
+.price .per{font-weight:700;color:var(--mut)}
+.price-card.pop .per{color:#b9cfdd}
+.price-card ul{list-style:none;padding:20px 0 0;margin:18px 0 26px;border-top:1.5px solid var(--line);display:grid;gap:11px;flex:1}
+.price-card.pop ul{border-top-color:rgba(255,255,255,.18)}
+.price-card li{display:flex;gap:10px;align-items:flex-start;font-size:1rem}
+.price-card li svg{flex:none;margin-top:3px;color:var(--green-d)}
+.price-card.pop li svg{color:var(--lime)}
+.pick{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;border-radius:999px;font-weight:700;background:var(--ice);color:var(--ink);transition:background .3s,color .3s}
+.price-card:hover .pick,.price-card.selected .pick{background:var(--green);color:#fff}
+.price-card.pop .pick{background:var(--green);color:#fff}
+.price-card.pop:hover .pick{background:var(--green-d)}
+.addon{margin-top:22px;background:#fff;border:1.5px dashed #b9d3e2;border-radius:18px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.addon b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:1.45rem;text-transform:uppercase}
+.addon p{color:var(--mut);max-width:38rem}
+.addon button{font:inherit;font-weight:700;min-height:50px;padding:12px 24px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;transition:all .25s}
+.addon button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.rate-note{margin-top:20px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 30px;font-weight:600}
+.rate-note span{display:inline-flex;gap:8px;align-items:center}
+.rate-note svg{color:var(--green-d);flex:none}
+.plan-summary{display:none;background:rgba(77,179,61,.12);border:1.5px solid rgba(77,179,61,.45);border-radius:14px;padding:14px 18px;margin-bottom:18px;font-weight:600}
+.plan-summary.show{display:block}
+.plan-summary small{display:block;font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green-d)}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
 @media(max-width:820px){.steps{grid-template-columns:1fr}}
@@ -173,7 +219,7 @@ footer .logo{color:#fff}
 /* mobile call bar */
 .callbar{position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;display:none;gap:10px}
 .callbar a{flex:1;justify-content:center;box-shadow:0 18px 40px -12px rgba(10,30,43,.55)}
-@media(max-width:760px){.callbar{display:flex}section{padding:72px 0}#services{padding:120px 0}.hero-in{padding:120px 0 118px}}
+@media(max-width:760px){.callbar{display:flex}section{padding:72px 0}#services{padding:120px 0}.hero-in{padding:104px 0 118px}.hero h1{font-size:3.1rem;margin:16px 0 12px}.hero-cta{margin-top:22px}.hero-cta a[href^="tel:"]{display:none}.season{margin-top:26px}.hero-facts{margin-top:26px;padding-top:20px;gap:8px 20px;font-size:.94rem}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}.reveal{opacity:1;transform:none}#snowfall{display:none}
@@ -188,7 +234,7 @@ footer .logo{color:#fff}
       <span><b>Straight Edge</b><span>Outdoor Services</span></span>
     </a>
     <nav aria-label="Main">
-      <a href="#snow">Snow Removal</a><a href="#services">Services</a><a href="#areas">Service Area</a><a href="#faq">FAQ</a>
+      <a href="#snow">Snow Removal</a><a href="#rates">Rates</a><a href="#services">Services</a><a href="#areas">Service Area</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-green head-call" href="tel:+12049527796">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
@@ -209,6 +255,7 @@ footer .logo{color:#fff}
     <div class="hero-cta">
       <a class="btn btn-green" href="#quote">Get my free estimate
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="#rates" id="heroRatesBtn">See rates from $170/mo</a>
       <a class="btn btn-ghost" href="tel:+12049527796">Call (204) 952-7796</a>
     </div>
     <div class="season" role="group" aria-label="Choose season">
@@ -241,9 +288,114 @@ footer .logo{color:#fff}
         <li><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Driveways &amp; parking areas</b> cleared right down to the pavement.</span></li>
         <li><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Walkways, steps &amp; entrances</b> kept safe for family, guests and customers.</span></li>
         <li><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Homes and commercial properties</b> on a dependable winter schedule.</span></li>
-        <li><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>One crew all year.</b> The same team that clears your snow cuts your lawn in summer.</span></li>
+        <li><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>1 inch trigger, 24 hour response.</b> We are on the clock waiting for the first snowflake, from $170/month.</span></li>
+        <li><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>One crew all year.</b> The same team that clears your snow cuts your lawn in summer, from $42/week.</span></li>
       </ul>
       <a class="btn btn-dark" href="#quote" data-service="Snow &amp; ice removal">Book snow removal</a>
+    </div>
+  </div>
+</section>
+
+<!-- RATES -->
+<section id="rates">
+  <div class="wrap">
+    <div class="rate-head reveal">
+      <div>
+        <p class="kicker">Straightforward rates</p>
+        <h2>Know the price<br>before you call</h2>
+        <p class="sub">Pick your driveway or yard size. Tap a plan and we will prefill your free estimate request, then confirm your exact price for your property.</p>
+      </div>
+      <div class="rate-tabs" role="group" aria-label="Choose pricing">
+        <button type="button" id="tabSnow" aria-pressed="true">❄ Snow removal</button>
+        <button type="button" id="tabLawn" aria-pressed="false">☀ Weekly lawn care</button>
+      </div>
+    </div>
+
+    <div class="rate-panel on" id="panelSnow">
+      <div class="price-grid">
+        <button type="button" class="price-card reveal" data-service="Snow &amp; ice removal" data-plan="Snow removal, 1-2 car driveway, starting at $170/month">
+          <span class="size">1–2 Car Driveway</span><span class="range">Smaller homes &amp; townhouses</span>
+          <span class="price"><span class="from">From</span><b>$170</b><span class="per">/ month</span></span>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Walkways and steps cleared</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>1 inch snow trigger</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>24 hour response time</li>
+          </ul>
+          <span class="pick">Choose this plan</span>
+        </button>
+        <button type="button" class="price-card pop reveal" data-service="Snow &amp; ice removal" data-plan="Snow removal, 3-4 car driveway, starting at $180/month (most popular)">
+          <span class="pop-tag">Most popular</span>
+          <span class="size">3–4 Car Driveway</span><span class="range">The typical Winnipeg home</span>
+          <span class="price"><span class="from">From</span><b>$180</b><span class="per">/ month</span></span>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Walkways and steps cleared</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>1 inch snow trigger</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>24 hour response time</li>
+          </ul>
+          <span class="pick">Choose this plan</span>
+        </button>
+        <button type="button" class="price-card reveal" data-service="Snow &amp; ice removal" data-plan="Snow removal, 5-7 car driveway, starting at $200+/month">
+          <span class="size">5–7 Car Driveway</span><span class="range">Large driveways &amp; acreages</span>
+          <span class="price"><span class="from">From</span><b>$200+</b><span class="per">/ month</span></span>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Walkways and steps cleared</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>1 inch snow trigger</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>24 hour response time</li>
+          </ul>
+          <span class="pick">Choose this plan</span>
+        </button>
+      </div>
+      <div class="addon reveal">
+        <div><b>Add ice-melt, stay slip free</b>
+        <p>Keep walkways and steps safe between visits. Ice-melt is an add-on at $1.14 per pound, applied as needed.</p></div>
+        <button type="button" id="iceMeltBtn" aria-pressed="false">+ Add ice-melt · $1.14/lb</button>
+      </div>
+      <div class="rate-note reveal">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Limited snow spots each winter, book early</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Insured, WCB covered crews</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Commercial lots, salting &amp; sanding available</span>
+      </div>
+    </div>
+
+    <div class="rate-panel" id="panelLawn">
+      <div class="price-grid">
+        <button type="button" class="price-card" data-service="Residential lawn care &amp; mowing" data-plan="Weekly lawn care, small yard 1,000-3,000 sq ft, starting at $42/week">
+          <span class="size">Small Yard</span><span class="range">1,000 – 3,000 sq ft</span>
+          <span class="price"><span class="from">From</span><b>$42</b><span class="per">/ week</span></span>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Mow, trim, blow walkways</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Clippings bagged or mulched</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Same route, every week</li>
+          </ul>
+          <span class="pick">Choose this plan</span>
+        </button>
+        <button type="button" class="price-card pop" data-service="Residential lawn care &amp; mowing" data-plan="Weekly lawn care, medium yard 3,000-4,500 sq ft, starting at $45/week (most popular)">
+          <span class="pop-tag">Most popular</span>
+          <span class="size">Medium Yard</span><span class="range">3,000 – 4,500 sq ft</span>
+          <span class="price"><span class="from">From</span><b>$45</b><span class="per">/ week</span></span>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Mow, trim, blow walkways</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Clippings bagged or mulched</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Same route, every week</li>
+          </ul>
+          <span class="pick">Choose this plan</span>
+        </button>
+        <button type="button" class="price-card" data-service="Residential lawn care &amp; mowing" data-plan="Weekly lawn care, large yard 4,500+ sq ft, starting at $48+/week">
+          <span class="size">Large Yard</span><span class="range">4,500+ sq ft</span>
+          <span class="price"><span class="from">From</span><b>$48+</b><span class="per">/ week</span></span>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Mow, trim, blow walkways</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Clippings bagged or mulched</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Same route, every week</li>
+          </ul>
+          <span class="pick">Choose this plan</span>
+        </button>
+      </div>
+      <div class="rate-note">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Text reminder 24 hours before your visit</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>All major credit cards accepted, card on file</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Full-season programs include spring &amp; fall cleanup</span>
+      </div>
     </div>
   </div>
 </section>
@@ -318,6 +470,7 @@ footer .logo{color:#fff}
     </div>
     <form id="quoteForm" class="reveal" novalidate>
       <div id="formFields">
+        <div class="plan-summary" id="planSummary" role="status"><small>Your selected plan</small><span id="planSummaryText"></span></div>
         <div class="frow">
           <label>Your name<input name="name" autocomplete="name" required placeholder="Jane Smith"></label>
           <label>Phone<input name="phone" type="tel" autocomplete="tel" required placeholder="(204) 555-0123"></label>
@@ -354,7 +507,7 @@ footer .logo{color:#fff}
     <div class="foot">
       <a class="logo" href="#top"><span class="logo-mark">SE</span><span><b>Straight Edge</b><span>Outdoor Services</span></span></a>
       <div class="foot-links">
-        <a href="#snow">Snow Removal</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#quote">Free Estimate</a>
+        <a href="#snow">Snow Removal</a><a href="#rates">Rates</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#quote">Free Estimate</a>
         <a href="https://www.facebook.com/StraightEdge204/" target="_blank" rel="noopener">Facebook</a>
         <a href="https://www.instagram.com/straightedge204/?hl=en" target="_blank" rel="noopener">Instagram</a>
       </div>
@@ -397,13 +550,46 @@ SERVICES.forEach(function(s){
   var o=document.createElement('option');o.textContent=s.name;sel.appendChild(o);
 });
 var other=document.createElement('option');other.textContent='Something else / not sure yet';sel.appendChild(other);
-function pickService(name){
+var iceMelt=false;
+function pickService(name,planText){
   for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===name){sel.selectedIndex=i;break;}}
+  if(planText){
+    var full=planText+(iceMelt&&name.indexOf('Snow')===0?'. Add ice-melt at $1.14/lb.':'.');
+    var details=document.querySelector('textarea[name=details]');
+    details.value='I am interested in: '+full+' Please confirm my exact price.';
+    document.getElementById('planSummaryText').textContent=full;
+    document.getElementById('planSummary').classList.add('show');
+  }
   document.getElementById('quote').scrollIntoView({behavior:'smooth'});
   setTimeout(function(){var n=document.querySelector('input[name=name]');if(n&&window.innerWidth>760)n.focus({preventScroll:true});},700);
 }
-document.querySelectorAll('[data-service]').forEach(function(a){
+document.querySelectorAll('[data-service]:not(.price-card)').forEach(function(a){
   a.addEventListener('click',function(e){e.preventDefault();pickService(a.dataset.service);});
+});
+/* pricing */
+function setRates(snow){
+  document.getElementById('tabSnow').setAttribute('aria-pressed',String(snow));
+  document.getElementById('tabLawn').setAttribute('aria-pressed',String(!snow));
+  document.getElementById('panelSnow').classList.toggle('on',snow);
+  document.getElementById('panelLawn').classList.toggle('on',!snow);
+}
+document.getElementById('tabSnow').addEventListener('click',function(){setRates(true);});
+document.getElementById('tabLawn').addEventListener('click',function(){setRates(false);});
+document.getElementById('iceMeltBtn').addEventListener('click',function(){
+  iceMelt=!iceMelt;
+  this.setAttribute('aria-pressed',String(iceMelt));
+  this.textContent=iceMelt?'✓ Ice-melt added · $1.14/lb':'+ Add ice-melt · $1.14/lb';
+});
+document.querySelectorAll('.price-card').forEach(function(card){
+  card.addEventListener('click',function(){
+    document.querySelectorAll('.price-card').forEach(function(c){
+      c.classList.remove('selected');
+      var p=c.querySelector('.pick');if(p)p.textContent='Choose this plan';
+    });
+    card.classList.add('selected');
+    var pick=card.querySelector('.pick');if(pick)pick.textContent='✓ Selected, continue below';
+    pickService(card.dataset.service,card.dataset.plan);
+  });
 });
 /* filters */
 document.querySelectorAll('.filters button').forEach(function(btn){
@@ -442,12 +628,14 @@ function setSeason(w){
   document.getElementById('btnSummer').setAttribute('aria-pressed',String(!w));
   heroW.classList.toggle('on',w);heroS.classList.toggle('on',!w);
   document.getElementById('snowfall').style.opacity=w?'1':'0';
+  setRates(w);
+  document.getElementById('heroRatesBtn').textContent=w?'See rates from $170/mo':'See rates from $42/week';
   if(w){pill.textContent='Now booking winter snow removal in Winnipeg';
     title.innerHTML='Winnipeg winters, <em>handled.</em>';
-    lead.textContent='Snow and ice removal for homes and businesses, so your driveway and walkways are clear before the day starts. Locally owned, dependable, and one call away.';}
+    lead.textContent='Snow and ice removal for homes and businesses, from $170/month, so your driveway and walkways are clear before the day starts. Locally owned, dependable, and one call away.';}
   else{pill.textContent='Now booking lawn care & landscaping in Winnipeg';
     title.innerHTML='A lawn with a <em>straight edge.</em>';
-    lead.textContent='Weekly mowing, cleanups, sod, landscaping and lawn programs that keep your yard in top shape every month of the year. Free estimates, no pressure.';}
+    lead.textContent='Weekly mowing from $42/week, plus cleanups, sod, landscaping and lawn programs that keep your yard in top shape every month of the year. Free estimates, no pressure.';}
 }
 document.getElementById('btnWinter').addEventListener('click',function(){setSeason(true);});
 document.getElementById('btnSummer').addEventListener('click',function(){setSeason(false);});
